@@ -1,5 +1,6 @@
 import argparse
 import csv
+from pathlib import Path
 from typing import Literal, Optional, Sequence
 import numpy as np
 from PIL import Image, ImageDraw, ImageFilter, ImageFont
@@ -199,8 +200,6 @@ def layout_swatch_key_rows(
     key_font,
     swatch_size: int,
     available_width: float,
-    row_height: int,
-    row_gap: int = 8,
 ) -> list[list[tuple[int, tuple[int, int, int], str, float, float, float]]]:
     """
     Wrap colour swatch key entries onto multiple rows when they exceed available_width.
@@ -209,11 +208,11 @@ def layout_swatch_key_rows(
     """
     items = []
     for i, rgb in enumerate(pal):
-        label_text = f"[{symbols[i]}] {counts[i]} sts"
+        label_text = f"[{symbols[i]}] {counts[i]} Stitches"
         bbox = key_font.getbbox(label_text)
         text_w = float(bbox[2] - bbox[0])
         text_h = float(bbox[3] - bbox[1])
-        item_w = float(swatch_size) + 10.0 + text_w + 28.0
+        item_w = float(swatch_size) + 14.0 + text_w + 34.0
         items.append((i, rgb, label_text, item_w, text_w, text_h))
 
     rows_out: list[list] = []
@@ -237,6 +236,43 @@ def layout_swatch_key_rows(
     return rows_out
 
 
+def build_pattern_thumbnail(
+    color_grid: np.ndarray,
+    pal: Sequence[tuple[int, int, int]],
+    max_w: int,
+    max_h: int,
+) -> Image.Image:
+    """Render a crisp miniature preview of the quantized stitch pattern."""
+    rows, cols = color_grid.shape
+    pal_arr = np.asarray(pal, dtype=np.uint8)
+    preview_rgb = pal_arr[np.clip(color_grid, 0, len(pal) - 1)]
+    raw_img = Image.fromarray(preview_rgb, mode="RGB")
+
+    safe_w = max(24, max_w)
+    safe_h = max(24, max_h)
+    scale = min(safe_w / max(1, cols), safe_h / max(1, rows))
+    thumb_w = max(1, int(round(cols * scale)))
+    thumb_h = max(1, int(round(rows * scale)))
+
+    return raw_img.resize((thumb_w, thumb_h), Image.Resampling.NEAREST)
+
+
+def input_stem(input_path: str) -> str:
+    return Path(input_path).stem or "output"
+
+
+def default_chart_jpg_for_input(input_path: str) -> str:
+    return f"{input_stem(input_path)}_detailed_swatch.jpg"
+
+
+def default_text_txt_for_input(input_path: str) -> str:
+    return f"{input_stem(input_path)}_swatch_pattern.txt"
+
+
+def default_csv_for_input(input_path: str) -> str:
+    return f"{input_stem(input_path)}_swatch_grid.csv"
+
+
 def build_detailed_swatch_mask(
     input_path: str,
     width_stitches: int,
@@ -255,13 +291,21 @@ def build_detailed_swatch_mask(
     threshold: int = 160,
     local_window: int = 15,
     local_bias: int = 12,
-    out_chart_jpg: str = "detailed_swatch.jpg",
-    out_text_txt: str = "swatch_pattern.txt",
-    out_csv_path: str = "swatch_grid.csv",
+    out_chart_jpg: Optional[str] = None,
+    out_text_txt: Optional[str] = None,
+    out_csv_path: Optional[str] = None,
     cell_px: int = 24,
     grid_every: int = 10,
     draw_crosses: bool = True,
+    show_thumbnail: bool = True,
 ) -> np.ndarray:
+    if out_chart_jpg is None:
+        out_chart_jpg = default_chart_jpg_for_input(input_path)
+    if out_text_txt is None:
+        out_text_txt = default_text_txt_for_input(input_path)
+    if out_csv_path is None:
+        out_csv_path = default_csv_for_input(input_path)
+
     ratio = resolve_aspect_ratio(
         craft=craft,
         stitch_aspect_ratio=stitch_aspect_ratio,
@@ -324,7 +368,7 @@ def build_detailed_swatch_mask(
             writer.writerow([int(color_grid[r, c]) for c in range(cols)])
 
     row_order = range(rows - 1, -1, -1) if craft != "cross_stitch" else range(0, rows)
-    legend_parts = [f"{symbols[i]}=RGB{pal[i]} ({counts[i]} sts)" for i in range(len(pal))]
+    legend_parts = [f"{symbols[i]}=RGB{pal[i]} ({counts[i]} Stitches)" for i in range(len(pal))]
     text_lines = [
         f"Craft: {craft} | Mode: {color_mode} | Size: {cols} wide x {rows} high (aspect ratio={ratio:.2f})",
         "Legend: " + ", ".join(legend_parts),
@@ -354,8 +398,11 @@ def build_detailed_swatch_mask(
     label_font_size = max(32, int(cell_px * 1.40))
     font = load_label_font(label_font_size)
 
-    key_font_size = max(20, int(label_font_size * 0.65))
+    key_font_size = max(28, int(label_font_size * 0.90))
     key_font = load_label_font(key_font_size)
+
+    preview_caption_size = max(18, int(key_font_size * 0.70))
+    preview_caption_font = load_label_font(preview_caption_size)
 
     grid_w = cols * cell_px
     grid_h = rows * cell_px
@@ -363,10 +410,19 @@ def build_detailed_swatch_mask(
     margin_left = max(92, int(label_font_size * 2.4) + 20)
     margin_right = max(92, int(label_font_size * 2.4) + 20)
 
-    key_row_h = max(42, key_font_size + 18)
-    key_row_gap = 8
-    key_pad_y = 10
-    swatch_size = max(26, key_row_h - 12)
+    key_row_h = max(56, key_font_size + 22)
+    key_row_gap = 12
+    key_pad_y = 14
+    swatch_size = max(38, key_row_h - 8)
+
+    caption_text = "PREVIEW"
+    cap_bbox = preview_caption_font.getbbox(caption_text)
+    caption_h = float(cap_bbox[3] - cap_bbox[1]) + 6.0 if show_thumbnail else 0.0
+
+    thumb_max_h = max(384, min(720, int(cell_px * 26.0))) if show_thumbnail else 0
+    thumb_max_w = max(384, min(800, int(grid_w * 0.65))) if show_thumbnail else 0
+    thumb_gap = 28 if show_thumbnail else 0
+    swatch_avail_w = float(grid_w) - (float(thumb_max_w + thumb_gap) if show_thumbnail else 0.0)
 
     key_rows = layout_swatch_key_rows(
         pal=pal,
@@ -374,22 +430,22 @@ def build_detailed_swatch_mask(
         counts=counts,
         key_font=key_font,
         swatch_size=swatch_size,
-        available_width=float(grid_w),
-        row_height=key_row_h,
-        row_gap=key_row_gap,
+        available_width=swatch_avail_w,
     )
     num_key_rows = max(1, len(key_rows))
-    key_height = (
+    swatch_block_h = (
         key_pad_y * 2
         + num_key_rows * key_row_h
         + max(0, num_key_rows - 1) * key_row_gap
     )
+    thumb_block_h = (key_pad_y * 2 + caption_h + thumb_max_h) if show_thumbnail else 0
+    key_height = int(round(max(swatch_block_h, thumb_block_h)))
 
     col_label_band = max(56, label_font_size + 20)
-    margin_top = key_height + col_label_band
+    margin_top = int(round(key_height + col_label_band))
 
-    chart_w = margin_left + grid_w + margin_right
-    chart_h = margin_top + grid_h + margin_bottom
+    chart_w = int(round(margin_left + grid_w + margin_right))
+    chart_h = int(round(margin_top + grid_h + margin_bottom))
 
     chart = Image.new("RGB", (chart_w, chart_h), (242, 242, 242))
     draw = ImageDraw.Draw(chart)
@@ -419,13 +475,42 @@ def build_detailed_swatch_mask(
             )
             draw_text_with_font(
                 label_text,
-                cur_x + swatch_size + 10.0,
+                cur_x + swatch_size + 12.0,
                 row_cy,
                 fnt=key_font,
                 fill=(30, 30, 30),
                 center=False,
             )
             cur_x += item_w
+
+    if show_thumbnail:
+        thumb_img = build_pattern_thumbnail(
+            color_grid=color_grid,
+            pal=pal,
+            max_w=thumb_max_w,
+            max_h=thumb_max_h,
+        )
+        tw, th = thumb_img.size
+        thumb_x0 = margin_left + grid_w - tw
+        unit_h = caption_h + th
+        unit_top = key_pad_y + (key_height - key_pad_y * 2 - unit_h) / 2.0
+        cap_cx = thumb_x0 + tw / 2.0
+        cap_cy = unit_top + caption_h / 2.0 - 2.0
+        draw_text_with_font(
+            caption_text,
+            cap_cx,
+            cap_cy,
+            fnt=preview_caption_font,
+            fill=(85, 85, 85),
+            center=True,
+        )
+        thumb_y0 = int(round(unit_top + caption_h))
+        chart.paste(thumb_img, (thumb_x0, thumb_y0))
+        draw.rectangle(
+            [thumb_x0 - 1, thumb_y0 - 1, thumb_x0 + tw, thumb_y0 + th],
+            outline=(110, 110, 110),
+            width=1,
+        )
 
     draw.line(
         [(margin_left, key_height), (margin_left + grid_w, key_height)],
@@ -461,15 +546,17 @@ def build_detailed_swatch_mask(
                 draw.line([(x1 - pad, y0 + pad), (x0 + pad, y1 - pad)], fill=cross_col, width=cross_w)
 
     if grid_every > 0:
-        major_col = (210, 45, 45)
+        major_col_vertical = (210, 45, 45)
+        major_col_horizontal = (34, 155, 65)
+
         for c in range(grid_every, cols + 1, grid_every):
             x = margin_left + c * cell_px
-            draw.line([(x, margin_top), (x, margin_top + grid_h)], fill=major_col, width=2)
+            draw.line([(x, margin_top), (x, margin_top + grid_h)], fill=major_col_vertical, width=2)
 
             label = str(c)
-            draw_text_with_font(label, x, col_label_y_top, fnt=font, fill=major_col, center=True)
+            draw_text_with_font(label, x, col_label_y_top, fnt=font, fill=major_col_vertical, center=True)
             draw_text_with_font(
-                label, x, margin_top + grid_h + margin_bottom / 2, fnt=font, fill=major_col, center=True
+                label, x, margin_top + grid_h + margin_bottom / 2, fnt=font, fill=major_col_vertical, center=True
             )
 
         num_major_rows = rows // grid_every
@@ -482,14 +569,19 @@ def build_detailed_swatch_mask(
                 r_idx = rows - offset_from_bottom
                 y = margin_top + r_idx * cell_px
 
+            draw.line([(margin_left, y), (margin_left + grid_w, y)], fill=major_col_horizontal, width=2)
+
             label = str(offset_from_bottom)
-            draw_text_with_font(label, margin_left / 2, y, fnt=font, fill=major_col, center=True)
+            draw_text_with_font(label, margin_left / 2, y, fnt=font, fill=major_col_horizontal, center=True)
             draw_text_with_font(
-                label, margin_left + grid_w + margin_right / 2, y, fnt=font, fill=major_col, center=True
+                label, margin_left + grid_w + margin_right / 2, y, fnt=font, fill=major_col_horizontal, center=True
             )
 
     chart.save(out_chart_jpg, format="JPEG", quality=95, subsampling=0, optimize=True)
-    print(f"Generated {cols}x{rows} [{craft}, {color_mode}, {len(pal)} cols, {num_key_rows} key rows] -> {out_chart_jpg}, {out_text_txt}, {out_csv_path}")
+    print(
+        f"Generated {cols}x{rows} [{craft}, {color_mode}, {len(pal)} cols, {num_key_rows} key rows] "
+        f"-> {out_chart_jpg}, {out_text_txt}, {out_csv_path}"
+    )
     print("Palette RGB:", pal)
     print("Stitch counts:", dict(zip(symbols, counts)))
     return color_grid
@@ -530,8 +622,8 @@ def parse_args() -> argparse.Namespace:
         "-o", "--output", "--out-jpg",
         dest="out_chart_jpg",
         type=str,
-        default="detailed_swatch.jpg",
-        help="Output chart JPG path (default: detailed_swatch.jpg)",
+        default=None,
+        help="Output chart JPG path (default: <input_stem>_detailed_swatch.jpg)",
     )
     parser.add_argument(
         "--mode", "--color-mode",
@@ -558,13 +650,21 @@ def parse_args() -> argparse.Namespace:
         "--grid-every",
         type=int,
         default=10,
-        help="Draw major red counting grid line every N stitches/rows (default: 10)",
+        help="Draw major counting grid lines every N stitches/rows (default: 10)",
+    )
+    parser.add_argument(
+        "--no-thumbnail",
+        action="store_true",
+        help="Disable the pattern preview thumbnail in the top-right corner",
     )
     return parser.parse_args()
 
 
 if __name__ == "__main__":
     args = parse_args()
+    out_jpg = args.out_chart_jpg or default_chart_jpg_for_input(args.input_path)
+    out_txt = default_text_txt_for_input(args.input_path)
+    out_csv = default_csv_for_input(args.input_path)
     build_detailed_swatch_mask(
         input_path=args.input_path,
         width_stitches=args.width_stitches,
@@ -575,5 +675,8 @@ if __name__ == "__main__":
         cell_px=args.cell_px,
         grid_every=args.grid_every,
         draw_crosses=True,
-        out_chart_jpg=args.out_chart_jpg,
+        out_chart_jpg=out_jpg,
+        out_text_txt=out_txt,
+        out_csv_path=out_csv,
+        show_thumbnail=not args.no_thumbnail,
     )
