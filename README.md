@@ -5,6 +5,15 @@ Purpose: Create a knitting or cross stitch pattern from a simple line art pictur
 Note: Keep the art simple, as the resolution of a knitted or cross stitched swatch is relatively low and you have a limited 
       colour palette since each colour is a different thread and needle. 
 
+Example: Creates a swatch called Tux2_detailed_swatch.jpg from the Tux2.jpg included in this repo. 
+
+$ python3 lineart_to_knitting.py Tux2.png 
+
+Generated 80x104 [knit, palette, 6 cols, 3 key rows] -> Tux2_detailed_swatch.jpg, Tux2_swatch_pattern.txt, Tux2_swatch_grid.csv
+Palette RGB: [(250, 250, 250), (32, 32, 32), (240, 240, 240), (79, 79, 79), (147, 147, 147), (198, 198, 198)]
+Stitch counts: {'0': 2139, '1': 917, '2': 4297, '3': 318, '4': 308, '5': 341}
+
+
 Usage... subject to changes...
 
 $ python3 lineart_to_knitting.py --help
