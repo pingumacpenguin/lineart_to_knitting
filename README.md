@@ -40,4 +40,6 @@ options:
   --grid-every GRID_EVERY
   
                         Draw major red counting grid line every N stitches/rows (default: 10)
+
+                        
                         
