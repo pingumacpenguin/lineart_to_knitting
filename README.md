@@ -37,9 +37,7 @@ options:
   --cell-px CELL_PX     Pixel size per stitch cell in the chart (default: 24)
  
   
-  --grid-every GRID_EVERY
-  
-                        Draw major red counting grid line every N stitches/rows (default: 10)
+  --grid-every GRID_EVERY   Draw major red counting grid line every N stitches/rows (default: 10)
 
                         
                         
