@@ -1,4 +1,10 @@
 # A simple lineart_to_knitting script. 
+
+Purpose: Create a knitting or cross stitch pattern from a simple line art picture. 
+
+Note: Keep the art simple, as the resolution of a knitted or cross stitched swatch is relatively low and you have a limited 
+      colour palette since each colour is a different thread and needle. 
+
 Usage... subject to changes...
 
 $ python3 lineart_to_knitting.py --help
