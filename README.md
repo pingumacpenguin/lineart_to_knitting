@@ -1,6 +1,6 @@
 # `lineart_to_knitting.py`
 
-Convert line-art, pixel art, or multi-colour images into ready-to-stitch **knitting**, **single crochet**, or **cross-stitch** charts, complete with row-by-row run-length instructions and machine-readable stitch grids.
+Convert line-art, pixel art, or multi-colour images into ready-to-stitch **knitting**, **single crochet**, **cross-stitch**, **intarsia** charts, complete with row-by-row run-length instructions and machine-readable stitch grids.
 
 ---
 
