@@ -1,0 +1,9 @@
+{
+  "name": "Autumn Fox Yarn Stash",
+  "colors": [
+    { "name": "Cream", "rgb": [250, 250, 250] },
+    { "name": "Fox Rust", "hex": "#E04E18" },
+    { "name": "Charcoal", "rgb": [32, 32, 32] }
+  ]
+}
+

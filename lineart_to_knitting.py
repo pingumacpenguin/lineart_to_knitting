@@ -1,7 +1,9 @@
 import argparse
 import csv
+import json
+import re
 from pathlib import Path
-from typing import Literal, Optional, Sequence
+from typing import Any, Literal, Optional, Sequence
 import numpy as np
 from PIL import Image, ImageDraw, ImageFilter, ImageFont
 
@@ -14,6 +16,8 @@ DEFAULT_ASPECT_RATIOS: dict[CraftMode, float] = {
     "single_crochet": 1.00,
     "cross_stitch": 1.00,
 }
+
+HEX_RE = re.compile(r"^#?([0-9a-fA-F]{6})$")
 
 
 def resolve_aspect_ratio(
@@ -86,6 +90,127 @@ def load_label_font(size_px: int):
         except OSError:
             continue
     return ImageFont.load_default()
+
+
+def _validate_rgb_tuple(values: Sequence[Any], context: str = "colour") -> tuple[int, int, int]:
+    if len(values) != 3:
+        raise ValueError(f"Expected 3 RGB channels for {context}, got {values!r}.")
+    channels: list[int] = []
+    for v in values:
+        if isinstance(v, bool) or not isinstance(v, (int, float, str)):
+            raise ValueError(f"Invalid RGB channel {v!r} in {context}.")
+        try:
+            ival = int(str(v).strip())
+        except ValueError as exc:
+            raise ValueError(f"Invalid RGB channel {v!r} in {context}.") from exc
+        if ival < 0 or ival > 255:
+            raise ValueError(f"RGB channel {ival} out of range 0..255 in {context}.")
+        channels.append(ival)
+    return (channels[0], channels[1], channels[2])
+
+
+def _parse_hex_rgb(token: str, context: str = "hex colour") -> tuple[int, int, int]:
+    match = HEX_RE.match(token.strip())
+    if not match:
+        raise ValueError(f"Invalid hex colour {token!r} in {context}.")
+    hex_str = match.group(1)
+    return (int(hex_str[0:2], 16), int(hex_str[2:4], 16), int(hex_str[4:6], 16))
+
+
+def parse_inline_palette(spec: str) -> list[tuple[int, int, int]]:
+    """
+    Parse custom inline RGB triples or hex codes, e.g.:
+      "250,250,250; 224,78,24; 32,32,32"
+      "#FAFAFA,#E04E18,#202020"
+    """
+    raw = spec.strip()
+    if not raw:
+        raise ValueError("Custom --palette specification cannot be empty.")
+
+    if ";" in raw or "|" in raw:
+        tokens = [t.strip() for t in re.split(r"[;|]", raw) if t.strip()]
+    else:
+        comma_parts = [p.strip() for p in raw.split(",") if p.strip()]
+        if comma_parts and all(HEX_RE.match(p) for p in comma_parts):
+            tokens = comma_parts
+        elif len(comma_parts) % 3 == 0 and len(comma_parts) >= 3:
+            tokens = [
+                f"{comma_parts[i]},{comma_parts[i + 1]},{comma_parts[i + 2]}"
+                for i in range(0, len(comma_parts), 3)
+            ]
+        else:
+            tokens = comma_parts
+
+    if not tokens:
+        raise ValueError("No valid colours found in --palette specification.")
+
+    pal: list[tuple[int, int, int]] = []
+    for tok in tokens:
+        if "," in tok:
+            parts = [p.strip() for p in tok.split(",")]
+            rgb = _validate_rgb_tuple(parts, context=f"--palette entry {tok!r}")
+        else:
+            rgb = _parse_hex_rgb(tok, context=f"--palette entry {tok!r}")
+        if rgb not in pal:
+            pal.append(rgb)
+
+    return pal
+
+
+def load_palette_json(json_path: str) -> tuple[list[tuple[int, int, int]], list[Optional[str]]]:
+    """
+    Load a custom palette from JSON. Accepts either:
+      - a list of [r, g, b] or "#RRGGBB" items, or
+      - an object with a "colors" list of items (each a list/hex string or dict with
+        "rgb" or "hex", plus optional "name").
+    """
+    path = Path(json_path)
+    with path.open("r", encoding="utf-8") as f:
+        data = json.load(f)
+
+    if isinstance(data, dict):
+        if "colors" not in data or not isinstance(data["colors"], list):
+            raise ValueError(f"JSON palette object in {json_path} must contain a 'colors' list.")
+        raw_entries = data["colors"]
+    elif isinstance(data, list):
+        raw_entries = data
+    else:
+        raise ValueError(f"Unsupported JSON palette root type in {json_path}.")
+
+    if not raw_entries:
+        raise ValueError(f"JSON palette in {json_path} contains no colours.")
+
+    pal: list[tuple[int, int, int]] = []
+    names: list[Optional[str]] = []
+
+    for idx, entry in enumerate(raw_entries):
+        name: Optional[str] = None
+        if isinstance(entry, dict):
+            raw_name = entry.get("name")
+            if isinstance(raw_name, str) and raw_name.strip():
+                name = raw_name.strip()
+            if "rgb" in entry and entry["rgb"] is not None:
+                if not isinstance(entry["rgb"], (list, tuple)):
+                    raise ValueError(f"Entry {idx} 'rgb' must be a 3-element list.")
+                rgb = _validate_rgb_tuple(entry["rgb"], context=f"JSON entry {idx}")
+            elif "hex" in entry and entry["hex"] is not None:
+                if not isinstance(entry["hex"], str):
+                    raise ValueError(f"Entry {idx} 'hex' must be a string.")
+                rgb = _parse_hex_rgb(entry["hex"], context=f"JSON entry {idx}")
+            else:
+                raise ValueError(f"JSON entry {idx} must provide 'rgb' or 'hex'.")
+        elif isinstance(entry, (list, tuple)):
+            rgb = _validate_rgb_tuple(entry, context=f"JSON entry {idx}")
+        elif isinstance(entry, str):
+            rgb = _parse_hex_rgb(entry, context=f"JSON entry {idx}")
+        else:
+            raise ValueError(f"Unsupported colour format at JSON entry {idx}: {entry!r}.")
+
+        if rgb not in pal:
+            pal.append(rgb)
+            names.append(name)
+
+    return pal, names
 
 
 def extract_chroma_aware_palette(
@@ -200,15 +325,22 @@ def layout_swatch_key_rows(
     key_font,
     swatch_size: int,
     available_width: float,
+    total_stitches: Optional[int] = None,
+    palette_names: Optional[Sequence[Optional[str]]] = None,
 ) -> list[list[tuple[int, tuple[int, int, int], str, float, float, float]]]:
     """
     Wrap colour swatch key entries onto multiple rows when they exceed available_width.
     Returns a list of rows; each item is:
       (color_idx, rgb, label_text, item_w, text_w, text_h)
     """
+    denom = float(total_stitches) if (total_stitches is not None and total_stitches > 0) else float(max(1, sum(counts)))
     items = []
     for i, rgb in enumerate(pal):
-        label_text = f"[{symbols[i]}] {counts[i]} Stitches"
+        pct = (100.0 * float(counts[i])) / denom
+        name_part = ""
+        if palette_names and i < len(palette_names) and palette_names[i] and palette_names[i].strip():
+            name_part = f" {palette_names[i].strip()}"
+        label_text = f"[{symbols[i]}]{name_part} {counts[i]} Stitches ({pct:.1f}%)"
         bbox = key_font.getbbox(label_text)
         text_w = float(bbox[2] - bbox[0])
         text_h = float(bbox[3] - bbox[1])
@@ -283,6 +415,8 @@ def build_detailed_swatch_mask(
     color_mode: ColorMode = "palette",
     num_colors: int = 6,
     palette_rgb: Optional[Sequence[tuple[int, int, int]]] = None,
+    palette_names: Optional[Sequence[Optional[str]]] = None,
+    named_stitches: bool = False,
     crop_box: Optional[tuple[int, int, int, int]] = None,
     stroke_boost_size: int = 0,
     unsharp_radius: float = 1.0,
@@ -360,7 +494,16 @@ def build_detailed_swatch_mask(
 
     rows, cols = color_grid.shape
     symbols = [str(i) for i in range(len(pal))]
+    run_labels = [
+        (
+            palette_names[i].strip()
+            if (named_stitches and palette_names and i < len(palette_names) and palette_names[i] and palette_names[i].strip())
+            else symbols[i]
+        )
+        for i in range(len(pal))
+    ]
     counts = [int(np.sum(color_grid == i)) for i in range(len(pal))]
+    total_stitches = max(1, int(sum(counts)))
 
     with open(out_csv_path, "w", newline="", encoding="utf-8") as f:
         writer = csv.writer(f)
@@ -368,34 +511,46 @@ def build_detailed_swatch_mask(
             writer.writerow([int(color_grid[r, c]) for c in range(cols)])
 
     row_order = range(rows - 1, -1, -1) if craft != "cross_stitch" else range(0, rows)
-    legend_parts = [f"{symbols[i]}=RGB{pal[i]} ({counts[i]} Stitches)" for i in range(len(pal))]
+    legend_parts: list[str] = []
+    for i in range(len(pal)):
+        pct = (100.0 * counts[i]) / total_stitches
+        name_prefix = ""
+        if palette_names and i < len(palette_names) and palette_names[i] and palette_names[i].strip():
+            name_prefix = f"{palette_names[i].strip()} "
+        legend_parts.append(
+            f"{symbols[i]}={name_prefix}RGB{pal[i]} ({counts[i]} Stitches, {pct:.1f}%)"
+        )
     text_lines = [
         f"Craft: {craft} | Mode: {color_mode} | Size: {cols} wide x {rows} high (aspect ratio={ratio:.2f})",
         "Legend: " + ", ".join(legend_parts),
         "",
     ]
     for display_idx, r in enumerate(row_order, start=1):
-        row_chars = [symbols[int(color_grid[r, c])] for c in range(cols)]
-        visual_row = "".join(row_chars)
+        row_indices = [int(color_grid[r, c]) for c in range(cols)]
+        visual_row = "".join(symbols[idx] for idx in row_indices)
 
         runs = []
-        cur_sym = row_chars[0]
+        cur_idx = row_indices[0]
         count = 1
-        for ch in row_chars[1:]:
-            if ch == cur_sym:
+        for idx in row_indices[1:]:
+            if idx == cur_idx:
                 count += 1
             else:
-                runs.append(f"{count}{cur_sym}")
-                cur_sym = ch
+                runs.append(f"{count} {run_labels[cur_idx]}")
+                cur_idx = idx
                 count = 1
-        runs.append(f"{count}{cur_sym}")
+        runs.append(f"{count} {run_labels[cur_idx]}")
 
         text_lines.append(f"Row {display_idx:02d}: {', '.join(runs)}   | {visual_row}")
 
     with open(out_text_txt, "w", encoding="utf-8") as f:
         f.write("\n".join(text_lines) + "\n")
 
-    label_font_size = max(32, int(cell_px * 1.40))
+    cell_w = max(6, int(cell_px))
+    cell_h = max(6, int(round(cell_px / ratio)))
+    min_cell = min(cell_w, cell_h)
+
+    label_font_size = max(32, int(min_cell * 1.40))
     font = load_label_font(label_font_size)
 
     key_font_size = max(28, int(label_font_size * 0.90))
@@ -404,8 +559,8 @@ def build_detailed_swatch_mask(
     preview_caption_size = max(18, int(key_font_size * 0.70))
     preview_caption_font = load_label_font(preview_caption_size)
 
-    grid_w = cols * cell_px
-    grid_h = rows * cell_px
+    grid_w = cols * cell_w
+    grid_h = rows * cell_h
     margin_bottom = max(56, label_font_size + 20)
     margin_left = max(92, int(label_font_size * 2.4) + 20)
     margin_right = max(92, int(label_font_size * 2.4) + 20)
@@ -417,9 +572,10 @@ def build_detailed_swatch_mask(
 
     caption_text = "PREVIEW"
     cap_bbox = preview_caption_font.getbbox(caption_text)
-    caption_h = float(cap_bbox[3] - cap_bbox[1]) + 6.0 if show_thumbnail else 0.0
+    caption_h = float(cap_bbox[3] - cap_bbox[1]) + 10.0 if show_thumbnail else 0.0
+    preview_top_pad = max(16.0, caption_h * 0.65) if show_thumbnail else 0.0
 
-    thumb_max_h = max(384, min(720, int(cell_px * 26.0))) if show_thumbnail else 0
+    thumb_max_h = max(384, min(720, int(cell_h * 26.0))) if show_thumbnail else 0
     thumb_max_w = max(384, min(800, int(grid_w * 0.65))) if show_thumbnail else 0
     thumb_gap = 28 if show_thumbnail else 0
     swatch_avail_w = float(grid_w) - (float(thumb_max_w + thumb_gap) if show_thumbnail else 0.0)
@@ -431,6 +587,8 @@ def build_detailed_swatch_mask(
         key_font=key_font,
         swatch_size=swatch_size,
         available_width=swatch_avail_w,
+        total_stitches=total_stitches,
+        palette_names=palette_names,
     )
     num_key_rows = max(1, len(key_rows))
     swatch_block_h = (
@@ -438,11 +596,12 @@ def build_detailed_swatch_mask(
         + num_key_rows * key_row_h
         + max(0, num_key_rows - 1) * key_row_gap
     )
-    thumb_block_h = (key_pad_y * 2 + caption_h + thumb_max_h) if show_thumbnail else 0
+    thumb_block_h = (preview_top_pad + key_pad_y + caption_h + thumb_max_h) if show_thumbnail else 0
     key_height = int(round(max(swatch_block_h, thumb_block_h)))
 
     col_label_band = max(56, label_font_size + 20)
-    margin_top = int(round(key_height + col_label_band))
+    header_top_pad = int(round(preview_top_pad)) if show_thumbnail else 0
+    margin_top = int(round(header_top_pad + key_height + col_label_band))
 
     chart_w = int(round(margin_left + grid_w + margin_right))
     chart_h = int(round(margin_top + grid_h + margin_bottom))
@@ -461,7 +620,7 @@ def build_detailed_swatch_mask(
 
     for row_idx, r_items in enumerate(key_rows):
         cur_x = float(margin_left)
-        row_top = float(key_pad_y + row_idx * (key_row_h + key_row_gap))
+        row_top = float(header_top_pad + key_pad_y + row_idx * (key_row_h + key_row_gap))
         swatch_y0 = row_top + (key_row_h - swatch_size) / 2.0
         row_cy = row_top + key_row_h / 2.0
 
@@ -492,10 +651,12 @@ def build_detailed_swatch_mask(
         )
         tw, th = thumb_img.size
         thumb_x0 = margin_left + grid_w - tw
-        unit_h = caption_h + th
-        unit_top = key_pad_y + (key_height - key_pad_y * 2 - unit_h) / 2.0
+        header_bottom = float(header_top_pad + key_height)
+        min_thumb_y0 = int(round(float(header_top_pad) + caption_h + 4.0))
+        desired_thumb_y0 = int(round(header_bottom - float(key_pad_y) - float(th)))
+        thumb_y0 = max(min_thumb_y0, desired_thumb_y0)
         cap_cx = thumb_x0 + tw / 2.0
-        cap_cy = unit_top + caption_h / 2.0 - 2.0
+        cap_cy = float(thumb_y0) - caption_h / 2.0 - 4.0
         draw_text_with_font(
             caption_text,
             cap_cx,
@@ -504,7 +665,6 @@ def build_detailed_swatch_mask(
             fill=(85, 85, 85),
             center=True,
         )
-        thumb_y0 = int(round(unit_top + caption_h))
         chart.paste(thumb_img, (thumb_x0, thumb_y0))
         draw.rectangle(
             [thumb_x0 - 1, thumb_y0 - 1, thumb_x0 + tw, thumb_y0 + th],
@@ -512,13 +672,14 @@ def build_detailed_swatch_mask(
             width=1,
         )
 
+    divider_y = header_top_pad + key_height
     draw.line(
-        [(margin_left, key_height), (margin_left + grid_w, key_height)],
+        [(margin_left, divider_y), (margin_left + grid_w, divider_y)],
         fill=(200, 200, 200),
         width=1,
     )
 
-    col_label_y_top = key_height + col_label_band / 2.0
+    col_label_y_top = divider_y + col_label_band / 2.0
 
     draw.rectangle(
         [margin_left - 1, margin_top - 1, margin_left + grid_w, margin_top + grid_h],
@@ -526,15 +687,16 @@ def build_detailed_swatch_mask(
         width=1,
     )
 
-    pad = max(4, cell_px // 4)
-    cross_w = max(1, cell_px // 12)
+    pad_x = max(3, cell_w // 4)
+    pad_y = max(3, cell_h // 4)
+    cross_w = max(1, min_cell // 12)
 
     for r in range(rows):
         for c in range(cols):
-            x0 = margin_left + c * cell_px
-            y0 = margin_top + r * cell_px
-            x1 = x0 + cell_px - 1
-            y1 = y0 + cell_px - 1
+            x0 = margin_left + c * cell_w
+            y0 = margin_top + r * cell_h
+            x1 = x0 + cell_w - 1
+            y1 = y0 + cell_h - 1
 
             fill_col = pal[int(color_grid[r, c])]
             border_col, cross_col = contrasting_cell_overlays(fill_col)
@@ -542,15 +704,15 @@ def build_detailed_swatch_mask(
             draw.rectangle([x0, y0, x1, y1], fill=fill_col, outline=border_col, width=1)
 
             if draw_crosses:
-                draw.line([(x0 + pad, y0 + pad), (x1 - pad, y1 - pad)], fill=cross_col, width=cross_w)
-                draw.line([(x1 - pad, y0 + pad), (x0 + pad, y1 - pad)], fill=cross_col, width=cross_w)
+                draw.line([(x0 + pad_x, y0 + pad_y), (x1 - pad_x, y1 - pad_y)], fill=cross_col, width=cross_w)
+                draw.line([(x1 - pad_x, y0 + pad_y), (x0 + pad_x, y1 - pad_y)], fill=cross_col, width=cross_w)
 
     if grid_every > 0:
         major_col_vertical = (210, 45, 45)
         major_col_horizontal = (34, 155, 65)
 
         for c in range(grid_every, cols + 1, grid_every):
-            x = margin_left + c * cell_px
+            x = margin_left + c * cell_w
             draw.line([(x, margin_top), (x, margin_top + grid_h)], fill=major_col_vertical, width=2)
 
             label = str(c)
@@ -564,17 +726,19 @@ def build_detailed_swatch_mask(
             offset_from_bottom = step * grid_every
             if craft == "cross_stitch":
                 r_idx = offset_from_bottom
-                y = margin_top + r_idx * cell_px
+                y = margin_top + r_idx * cell_h
+                label_y = y + cell_h / 2.0
             else:
                 r_idx = rows - offset_from_bottom
-                y = margin_top + r_idx * cell_px
+                y = margin_top + r_idx * cell_h
+                label_y = y - cell_h / 2.0
 
             draw.line([(margin_left, y), (margin_left + grid_w, y)], fill=major_col_horizontal, width=2)
 
             label = str(offset_from_bottom)
-            draw_text_with_font(label, margin_left / 2, y, fnt=font, fill=major_col_horizontal, center=True)
+            draw_text_with_font(label, margin_left / 2, label_y, fnt=font, fill=major_col_horizontal, center=True)
             draw_text_with_font(
-                label, margin_left + grid_w + margin_right / 2, y, fnt=font, fill=major_col_horizontal, center=True
+                label, margin_left + grid_w + margin_right / 2, label_y, fnt=font, fill=major_col_horizontal, center=True
             )
 
     chart.save(out_chart_jpg, format="JPEG", quality=95, subsampling=0, optimize=True)
@@ -612,6 +776,23 @@ def parse_args() -> argparse.Namespace:
         help="Maximum palette colours in palette mode (default: 6)",
     )
     parser.add_argument(
+        "--palette",
+        type=str,
+        default=None,
+        help="Custom inline palette as RGB triples or #RRGGBB hex codes (e.g. '250,250,250; 224,78,24' or '#FAFAFA,#E04E18')",
+    )
+    parser.add_argument(
+        "--palette-json",
+        type=str,
+        default=None,
+        help="Path to JSON file defining custom RGB/hex colours and optional shade names",
+    )
+    parser.add_argument(
+        "--named-stitches",
+        action="store_true",
+        help="Use colour names from --palette-json in the .txt row run-length instructions",
+    )
+    parser.add_argument(
         "-c", "--craft",
         type=str,
         choices=["knit", "single_crochet", "cross_stitch"],
@@ -637,14 +818,14 @@ def parse_args() -> argparse.Namespace:
         "--aspect-ratio",
         dest="stitch_aspect_ratio",
         type=float,
-        default=1.0,
-        help="Override stitch row-to-column aspect ratio (default: 1.0)",
+        default=None,
+        help="Override stitch aspect ratio (default: uses craft default, e.g. 0.80 for knit)",
     )
     parser.add_argument(
         "--cell-px",
         type=int,
         default=24,
-        help="Pixel size per stitch cell in the chart (default: 24)",
+        help="Base pixel width per stitch cell in the chart (default: 24)",
     )
     parser.add_argument(
         "--grid-every",
@@ -657,6 +838,11 @@ def parse_args() -> argparse.Namespace:
         action="store_true",
         help="Disable the pattern preview thumbnail in the top-right corner",
     )
+    parser.add_argument(
+        "--no-crosses",
+        action="store_true",
+        help="Omit diagonal X marks inside individual stitch cells",
+    )
     return parser.parse_args()
 
 
@@ -665,6 +851,15 @@ if __name__ == "__main__":
     out_jpg = args.out_chart_jpg or default_chart_jpg_for_input(args.input_path)
     out_txt = default_text_txt_for_input(args.input_path)
     out_csv = default_csv_for_input(args.input_path)
+
+    custom_palette: Optional[list[tuple[int, int, int]]] = None
+    custom_names: Optional[list[Optional[str]]] = None
+
+    if args.palette_json:
+        custom_palette, custom_names = load_palette_json(args.palette_json)
+    elif args.palette:
+        custom_palette = parse_inline_palette(args.palette)
+
     build_detailed_swatch_mask(
         input_path=args.input_path,
         width_stitches=args.width_stitches,
@@ -672,9 +867,12 @@ if __name__ == "__main__":
         stitch_aspect_ratio=args.stitch_aspect_ratio,
         color_mode=args.color_mode,
         num_colors=args.num_colors,
+        palette_rgb=custom_palette,
+        palette_names=custom_names,
+        named_stitches=args.named_stitches,
         cell_px=args.cell_px,
         grid_every=args.grid_every,
-        draw_crosses=True,
+        draw_crosses=not args.no_crosses,
         out_chart_jpg=out_jpg,
         out_text_txt=out_txt,
         out_csv_path=out_csv,
