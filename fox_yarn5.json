@@ -1,0 +1,10 @@
+{
+  "name": "Fox Yarn Palette (5-Colour Full Shading)",
+  "colors": [
+    { "name": "Cream", "rgb": [250, 250, 250] },
+    { "name": "Fox Rust", "rgb": [224, 78, 24] },
+    { "name": "Charcoal", "rgb": [32, 32, 32] },
+    { "name": "Warm Peach", "rgb": [242, 166, 128] },
+    { "name": "Deep Russet", "rgb": [156, 46, 18] }
+  ]
+}
