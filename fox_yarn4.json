@@ -1,0 +1,9 @@
+{
+  "name": "Fox Yarn Palette (Dark Shadow)",
+  "colors": [
+    { "name": "Cream", "rgb": [250, 250, 250] },
+    { "name": "Fox Rust", "rgb": [224, 78, 24] },
+    { "name": "Charcoal", "rgb": [32, 32, 32] },
+    { "name": "Deep Russet", "rgb": [156, 46, 18] }
+  ]
+}
