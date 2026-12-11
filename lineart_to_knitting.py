@@ -9,13 +9,21 @@ import re
 from collections import Counter
 from pathlib import Path
 
-from PIL import Image, ImageDraw, ImageFont
+from PIL import Image, ImageDraw, ImageFilter, ImageFont
 
 
 CRAFT_ASPECT_DEFAULTS = {
     "knit": 0.80,
     "single_crochet": 1.00,
     "cross_stitch": 1.00,
+}
+
+# Standard page dimensions in inches (rendered at 300 DPI)
+PAGE_DIMENSIONS_IN: dict[str, tuple[float, float]] = {
+    "a4": (8.27, 11.69),
+    "a4-landscape": (11.69, 8.27),
+    "letter": (8.50, 11.00),
+    "letter-landscape": (11.00, 8.50),
 }
 
 # Standard CSS / W3C named colours (sRGB) for automatic swatch labelling
@@ -182,6 +190,16 @@ def format_swatch_label(
     name = explicit_name if explicit_name else nearest_css_color_name(rgb)
     rgb_str = f"({rgb[0]},{rgb[1]},{rgb[2]})"
     return f"[{idx}] {name} {rgb_str} {cnt} Stitches ({pct:.1f}%)"
+
+
+def thicken_dark_lines(img: Image.Image, kernel_size: int) -> Image.Image:
+    if kernel_size <= 1:
+        return img
+    if kernel_size % 2 == 0:
+        raise ValueError(
+            "--thicken-lines must be an odd integer greater than or equal to 3 (e.g. 3 or 5)."
+        )
+    return img.filter(ImageFilter.MinFilter(size=kernel_size))
 
 
 def parse_rgb_token(token: str) -> tuple[int, int, int]:
@@ -372,24 +390,21 @@ def draw_swatch_circle(
     canvas.paste(badge, (cx - radius - pad, cy - radius - pad), badge)
 
 
-def render_chart_image(
+def draw_chart_canvas(
     grid: list[list[int]],
     palette_rgb: list[tuple[int, int, int]],
     palette_names: list[str | None],
     counts: Counter,
-    cell_px: int,
-    aspect_ratio: float,
+    cell_w: int,
+    cell_h: int,
     grid_every: int,
     show_thumbnail: bool,
     show_crosses: bool,
-    out_jpg: str,
-) -> int:
+    fixed_canvas_size: tuple[int, int] | None = None,
+) -> tuple[Image.Image, int]:
     rows = len(grid)
     cols = len(grid[0])
     total_stitches = rows * cols
-
-    cell_w = max(8, int(round(cell_px)))
-    cell_h = max(8, int(round(cell_px / aspect_ratio)))
 
     grid_w = cols * cell_w
     grid_h = rows * cell_h
@@ -398,11 +413,12 @@ def render_chart_image(
     margin_bottom = max(60, int(cell_h * 2.4))
     approx_canvas_w = margin_x * 2 + grid_w
 
-    key_font_size = max(34, int(round(cell_w * 1.45)), int(round(approx_canvas_w * 0.022)))
+    ref_w = fixed_canvas_size[0] if fixed_canvas_size else approx_canvas_w
+    key_font_size = max(24, min(int(round(cell_w * 1.45)), int(round(ref_w * 0.022))))
     key_font = load_font(key_font_size, bold=True)
 
-    axis_font = load_font(max(16, int(round(cell_w * 0.72))), bold=True)
-    preview_font = load_font(max(16, int(round(cell_w * 0.68))), bold=True)
+    axis_font = load_font(max(14, int(round(min(cell_w, cell_h) * 0.72))), bold=True)
+    preview_font = load_font(max(14, int(round(min(cell_w, cell_h) * 0.68))), bold=True)
 
     dummy = Image.new("RGB", (10, 10))
     ddraw = ImageDraw.Draw(dummy)
@@ -411,26 +427,35 @@ def render_chart_image(
     )
     text_h = sample_bbox[3] - sample_bbox[1]
 
-    circle_radius = max(20, int(round(text_h * 0.88)))
-    row_step = max(text_h, circle_radius * 2) + 16
+    circle_radius = max(14, int(round(text_h * 0.88)))
+    row_step = max(text_h, circle_radius * 2) + 12
 
     num_key_rows = len(palette_rgb)
-    key_block_h = num_key_rows * row_step + 28
+    key_block_h = num_key_rows * row_step + 24
 
     thumb_box_w = 0
     thumb_box_h = 0
     if show_thumbnail:
-        max_thumb_w = max(160, int(grid_w * 0.22))
-        max_thumb_h = max(200, int(grid_h * 0.20))
+        max_thumb_w = max(140, int(grid_w * 0.22))
+        max_thumb_h = max(140, int(grid_h * 0.20))
         scale_t = min(max_thumb_w / max(1, grid_w), max_thumb_h / max(1, grid_h))
-        thumb_w = max(48, int(round(grid_w * scale_t)))
-        thumb_h = max(48, int(round(grid_h * scale_t)))
+        thumb_w = max(40, int(round(grid_w * scale_t)))
+        thumb_h = max(40, int(round(grid_h * scale_t)))
         thumb_box_w = thumb_w + 20
         thumb_box_h = thumb_h + 36
 
-    header_h = max(key_block_h + 44, thumb_box_h + 44, 200)
-    canvas_w = approx_canvas_w
-    canvas_h = header_h + grid_h + margin_bottom
+    header_h = max(key_block_h + 36, thumb_box_h + 36, 150)
+
+    if fixed_canvas_size is not None:
+        canvas_w, canvas_h = fixed_canvas_size
+        gx0 = max(margin_x, (canvas_w - grid_w) // 2)
+        avail_h = max(1, canvas_h - header_h - margin_bottom)
+        gy0 = header_h + max(0, (avail_h - grid_h) // 2)
+    else:
+        canvas_w = approx_canvas_w
+        canvas_h = header_h + grid_h + margin_bottom
+        gx0 = margin_x
+        gy0 = header_h
 
     bg_color = (242, 242, 242)
     canvas = Image.new("RGB", (canvas_w, canvas_h), bg_color)
@@ -438,7 +463,7 @@ def render_chart_image(
 
     swatch_x = 32
     text_x = swatch_x + (circle_radius * 2) + 18
-    start_y = 28
+    start_y = 24
 
     for idx, rgb in enumerate(palette_rgb):
         cnt = counts.get(idx, 0)
@@ -482,9 +507,6 @@ def render_chart_image(
         )
         canvas.paste(thumb_img, (box_x1 + 10, box_y1 + 28))
 
-    gx0 = margin_x
-    gy0 = header_h
-
     for r_idx, row in enumerate(grid):
         y1 = gy0 + r_idx * cell_h
         y2 = y1 + cell_h
@@ -519,8 +541,8 @@ def render_chart_image(
             lbl = str(c)
             lb = draw.textbbox((0, 0), lbl, font=axis_font)
             lw, lh = lb[2] - lb[0], lb[3] - lb[1]
-            draw.text((x - lw // 2, gy0 - lh - 8), lbl, fill=major_col, font=axis_font)
-            draw.text((x - lw // 2, gy0 + grid_h + 8), lbl, fill=major_col, font=axis_font)
+            draw.text((x - lw // 2, gy0 - lh - 6), lbl, fill=major_col, font=axis_font)
+            draw.text((x - lw // 2, gy0 + grid_h + 6), lbl, fill=major_col, font=axis_font)
 
         for r_num in range(grid_every, rows + 1, grid_every):
             y = gy0 + (rows - r_num) * cell_h
@@ -533,8 +555,65 @@ def render_chart_image(
             draw.text((gx0 - lw - 10, y - lh // 2), lbl, fill=major_col, font=axis_font)
             draw.text((gx0 + grid_w + 10, y - lh // 2), lbl, fill=major_col, font=axis_font)
 
-    canvas.save(out_jpg, format="JPEG", quality=95)
-    return num_key_rows
+    return canvas, num_key_rows
+
+
+def resolve_pdf_page_size(pdf_size: str, cols: int, rows: int, aspect_ratio: float) -> str | None:
+    if pdf_size == "none":
+        return None
+    if pdf_size == "auto":
+        grid_w = cols
+        grid_h = rows / aspect_ratio
+        return "a4-landscape" if grid_w > grid_h * 1.15 else "a4"
+    return pdf_size
+
+
+def render_pdf_page(
+    grid: list[list[int]],
+    palette_rgb: list[tuple[int, int, int]],
+    palette_names: list[str | None],
+    counts: Counter,
+    aspect_ratio: float,
+    grid_every: int,
+    show_thumbnail: bool,
+    show_crosses: bool,
+    page_key: str,
+    out_pdf: str,
+    dpi: int = 300,
+) -> None:
+    rows = len(grid)
+    cols = len(grid[0])
+    w_in, h_in = PAGE_DIMENSIONS_IN[page_key]
+    page_w = int(round(w_in * dpi))
+    page_h = int(round(h_in * dpi))
+
+    pad_x = int(round(0.65 * dpi))
+    pad_top = int(round(0.55 * dpi))
+    pad_bottom = int(round(0.65 * dpi))
+
+    legend_est_h = max(180, len(palette_rgb) * 58 + 70)
+    avail_w = max(200, page_w - 2 * pad_x)
+    avail_h = max(200, page_h - pad_top - legend_est_h - pad_bottom)
+
+    # Fit cell_w while preserving stitch aspect ratio: cell_h = cell_w / aspect_ratio
+    max_cell_w_by_width = avail_w / max(1, cols)
+    max_cell_w_by_height = (avail_h * aspect_ratio) / max(1, rows)
+    cell_w = max(4, int(min(max_cell_w_by_width, max_cell_w_by_height)))
+    cell_h = max(4, int(round(cell_w / aspect_ratio)))
+
+    page_canvas, _ = draw_chart_canvas(
+        grid=grid,
+        palette_rgb=palette_rgb,
+        palette_names=palette_names,
+        counts=counts,
+        cell_w=cell_w,
+        cell_h=cell_h,
+        grid_every=grid_every,
+        show_thumbnail=show_thumbnail,
+        show_crosses=show_crosses,
+        fixed_canvas_size=(page_w, page_h),
+    )
+    page_canvas.save(out_pdf, format="PDF", resolution=float(dpi))
 
 
 def write_pattern_outputs(
@@ -643,6 +722,12 @@ def main() -> None:
         help="Use colour names (from --palette-json or nearest CSS colour) in .txt row instructions",
     )
     parser.add_argument(
+        "--thicken-lines",
+        type=int,
+        default=1,
+        help="Apply PIL MinFilter of odd size N (e.g. 3 or 5) to bold dark lines before resizing (default: 1 = off)",
+    )
+    parser.add_argument(
         "-c",
         "--craft",
         choices=["knit", "single_crochet", "cross_stitch"],
@@ -657,6 +742,18 @@ def main() -> None:
         type=str,
         default=None,
         help="Output chart JPG path (default: <input_stem>_detailed_swatch.jpg)",
+    )
+    parser.add_argument(
+        "--pdf-size",
+        choices=["a4", "a4-landscape", "letter", "letter-landscape", "auto", "none"],
+        default="a4",
+        help="PDF page size: a4 (default), a4-landscape, letter, letter-landscape, auto, or none",
+    )
+    parser.add_argument(
+        "--out-pdf",
+        type=str,
+        default=None,
+        help="Output PDF path (default: <jpg_stem>.pdf)",
     )
     parser.add_argument(
         "--mode",
@@ -677,7 +774,7 @@ def main() -> None:
         "--cell-px",
         type=int,
         default=24,
-        help="Base pixel width per stitch cell in the chart (default: 24)",
+        help="Base pixel width per stitch cell in the JPG chart (default: 24)",
     )
     parser.add_argument(
         "--grid-every",
@@ -709,11 +806,14 @@ def main() -> None:
     in_path = Path(args.input_path)
     stem = in_path.stem
     out_jpg = args.out_chart_jpg or f"{stem}_detailed_swatch.jpg"
+    out_pdf = args.out_pdf or str(Path(out_jpg).with_suffix(".pdf"))
     out_txt = f"{stem}_swatch_pattern.txt"
     out_csv = f"{stem}_swatch_grid.csv"
 
     with Image.open(in_path) as raw_img:
         rgb_img = raw_img.convert("RGB")
+        if args.thicken_lines > 1:
+            rgb_img = thicken_dark_lines(rgb_img, args.thicken_lines)
         src_w, src_h = rgb_img.size
         target_w = max(1, args.width_stitches)
         target_h = max(1, int(round((src_h / src_w) * target_w * aspect_ratio)))
@@ -731,18 +831,39 @@ def main() -> None:
     grid = map_pixels_to_palette(sampled, palette_rgb)
     counts = Counter(val for row in grid for val in row)
 
-    num_key_rows = render_chart_image(
+    cell_w = max(8, int(round(args.cell_px)))
+    cell_h = max(8, int(round(args.cell_px / aspect_ratio)))
+    jpg_canvas, num_key_rows = draw_chart_canvas(
         grid=grid,
         palette_rgb=palette_rgb,
         palette_names=palette_names,
         counts=counts,
-        cell_px=args.cell_px,
-        aspect_ratio=aspect_ratio,
+        cell_w=cell_w,
+        cell_h=cell_h,
         grid_every=args.grid_every,
         show_thumbnail=not args.no_thumbnail,
         show_crosses=not args.no_crosses,
-        out_jpg=out_jpg,
+        fixed_canvas_size=None,
     )
+    jpg_canvas.save(out_jpg, format="JPEG", quality=95)
+
+    resolved_pdf = resolve_pdf_page_size(args.pdf_size, target_w, target_h, aspect_ratio)
+    pdf_info = "none"
+    if resolved_pdf is not None:
+        render_pdf_page(
+            grid=grid,
+            palette_rgb=palette_rgb,
+            palette_names=palette_names,
+            counts=counts,
+            aspect_ratio=aspect_ratio,
+            grid_every=args.grid_every,
+            show_thumbnail=not args.no_thumbnail,
+            show_crosses=not args.no_crosses,
+            page_key=resolved_pdf,
+            out_pdf=out_pdf,
+            dpi=300,
+        )
+        pdf_info = f"{out_pdf} ({resolved_pdf})"
 
     write_pattern_outputs(
         grid=grid,
@@ -757,7 +878,7 @@ def main() -> None:
     ordered_counts = {str(i): counts.get(i, 0) for i in range(len(palette_rgb))}
     print(
         f"Generated {target_w}x{target_h} [{args.craft}, {args.mode}, "
-        f"{len(palette_rgb)} cols, {num_key_rows} key rows] -> {out_jpg}, {out_txt}, {out_csv}"
+        f"{len(palette_rgb)} cols, {num_key_rows} key rows] -> {out_jpg}, pdf={pdf_info}, {out_txt}, {out_csv}"
     )
     print(f"Palette RGB: {palette_rgb}")
     print(f"Stitch counts: {ordered_counts}")
