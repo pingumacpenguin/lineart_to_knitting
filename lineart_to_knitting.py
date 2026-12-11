@@ -401,6 +401,8 @@ def draw_chart_canvas(
     show_thumbnail: bool,
     show_crosses: bool,
     fixed_canvas_size: tuple[int, int] | None = None,
+    page_margins: tuple[int, int, int] | None = None,
+    fixed_header_h: int | None = None,
 ) -> tuple[Image.Image, int]:
     rows = len(grid)
     cols = len(grid[0])
@@ -433,27 +435,44 @@ def draw_chart_canvas(
     num_key_rows = len(palette_rgb)
     key_block_h = num_key_rows * row_step + 24
 
-    thumb_box_w = 0
-    thumb_box_h = 0
+    if fixed_header_h is not None:
+        header_h = fixed_header_h
+    else:
+        thumb_h_cap = max(140, int(grid_h * 0.20)) if fixed_canvas_size is None else max(110, key_block_h - 32)
+        max_thumb_w = max(140, int(grid_w * 0.22))
+        max_thumb_h = thumb_h_cap
+        scale_t = min(max_thumb_w / max(1, grid_w), max_thumb_h / max(1, grid_h))
+        thumb_w = max(40, int(round(grid_w * scale_t)))
+        thumb_h = max(40, int(round(grid_h * scale_t)))
+        thumb_box_h = thumb_h + 36
+        header_h = max(key_block_h + 36, thumb_box_h + 36, 150)
+
     if show_thumbnail:
         max_thumb_w = max(140, int(grid_w * 0.22))
-        max_thumb_h = max(140, int(grid_h * 0.20))
+        max_thumb_h = max(90, header_h - 56) if fixed_canvas_size is not None else max(140, int(grid_h * 0.20))
         scale_t = min(max_thumb_w / max(1, grid_w), max_thumb_h / max(1, grid_h))
         thumb_w = max(40, int(round(grid_w * scale_t)))
         thumb_h = max(40, int(round(grid_h * scale_t)))
         thumb_box_w = thumb_w + 20
         thumb_box_h = thumb_h + 36
-
-    header_h = max(key_block_h + 36, thumb_box_h + 36, 150)
+    else:
+        thumb_w = 0
+        thumb_h = 0
+        thumb_box_w = 0
+        thumb_box_h = 0
 
     if fixed_canvas_size is not None:
         canvas_w, canvas_h = fixed_canvas_size
-        gx0 = max(margin_x, (canvas_w - grid_w) // 2)
-        avail_h = max(1, canvas_h - header_h - margin_bottom)
-        gy0 = header_h + max(0, (avail_h - grid_h) // 2)
+        pad_x, pad_top, pad_bottom = page_margins if page_margins else (margin_x, 24, margin_bottom)
+        gx0 = pad_x + max(0, (canvas_w - 2 * pad_x - grid_w) // 2)
+        grid_area_top = pad_top + header_h
+        avail_h = max(1, canvas_h - grid_area_top - pad_bottom)
+        gy0 = grid_area_top + max(0, (avail_h - grid_h) // 2)
     else:
         canvas_w = approx_canvas_w
         canvas_h = header_h + grid_h + margin_bottom
+        pad_x = margin_x
+        pad_top = 0
         gx0 = margin_x
         gy0 = header_h
 
@@ -461,9 +480,9 @@ def draw_chart_canvas(
     canvas = Image.new("RGB", (canvas_w, canvas_h), bg_color)
     draw = ImageDraw.Draw(canvas)
 
-    swatch_x = 32
+    swatch_x = pad_x + 8
     text_x = swatch_x + (circle_radius * 2) + 18
-    start_y = 24
+    start_y = pad_top + 16
 
     for idx, rgb in enumerate(palette_rgb):
         cnt = counts.get(idx, 0)
@@ -491,9 +510,9 @@ def draw_chart_canvas(
         thumb_src.putdata([palette_rgb[val] for r in grid for val in r])
         thumb_img = thumb_src.resize((thumb_w, thumb_h), resample=Image.Resampling.NEAREST)
 
-        box_x1 = canvas_w - margin_x - thumb_box_w
-        box_y1 = 20
-        box_x2 = canvas_w - margin_x
+        box_x1 = canvas_w - pad_x - thumb_box_w
+        box_y1 = pad_top + 12
+        box_x2 = canvas_w - pad_x
         box_y2 = box_y1 + thumb_box_h
 
         draw.rectangle([box_x1, box_y1, box_x2, box_y2], fill=(255, 255, 255), outline=(215, 215, 215))
@@ -519,10 +538,10 @@ def draw_chart_canvas(
             if show_crosses and val != 0:
                 lum = 0.299 * fill[0] + 0.587 * fill[1] + 0.114 * fill[2]
                 x_col = (235, 235, 235) if lum < 110 else (50, 50, 50)
-                pad_x = max(2, cell_w // 5)
-                pad_y = max(2, cell_h // 5)
-                draw.line([x1 + pad_x, y1 + pad_y, x2 - pad_x, y2 - pad_y], fill=x_col, width=1)
-                draw.line([x1 + pad_x, y2 - pad_y, x2 - pad_x, y1 + pad_y], fill=x_col, width=1)
+                pad_x_c = max(2, cell_w // 5)
+                pad_y_c = max(2, cell_h // 5)
+                draw.line([x1 + pad_x_c, y1 + pad_y_c, x2 - pad_x_c, y2 - pad_y_c], fill=x_col, width=1)
+                draw.line([x1 + pad_x_c, y2 - pad_y_c, x2 - pad_x_c, y1 + pad_y_c], fill=x_col, width=1)
 
     minor_col = (165, 165, 165)
     for c in range(cols + 1):
@@ -588,14 +607,27 @@ def render_pdf_page(
     page_h = int(round(h_in * dpi))
 
     pad_x = int(round(0.65 * dpi))
-    pad_top = int(round(0.55 * dpi))
-    pad_bottom = int(round(0.65 * dpi))
+    pad_top = int(round(0.45 * dpi))
+    pad_bottom = int(round(0.55 * dpi))
 
-    legend_est_h = max(180, len(palette_rgb) * 58 + 70)
-    avail_w = max(200, page_w - 2 * pad_x)
-    avail_h = max(200, page_h - pad_top - legend_est_h - pad_bottom)
+    key_font_size = max(24, int(round(page_w * 0.022)))
+    key_font = load_font(key_font_size, bold=True)
+    dummy = Image.new("RGB", (10, 10))
+    ddraw = ImageDraw.Draw(dummy)
+    sample_bbox = ddraw.textbbox(
+        (0, 0), "[0] LightSalmon (255,160,122) 9999 Stitches (100.0%)", font=key_font
+    )
+    text_h = sample_bbox[3] - sample_bbox[1]
+    circle_radius = max(14, int(round(text_h * 0.88)))
+    row_step = max(text_h, circle_radius * 2) + 12
+    header_h = max(160, len(palette_rgb) * row_step + 40)
 
-    # Fit cell_w while preserving stitch aspect ratio: cell_h = cell_w / aspect_ratio
+    axis_pad_x = int(round(0.35 * dpi))
+    axis_pad_y = int(round(0.35 * dpi))
+
+    avail_w = max(200, page_w - 2 * (pad_x + axis_pad_x))
+    avail_h = max(200, page_h - pad_top - header_h - pad_bottom - 2 * axis_pad_y)
+
     max_cell_w_by_width = avail_w / max(1, cols)
     max_cell_w_by_height = (avail_h * aspect_ratio) / max(1, rows)
     cell_w = max(4, int(min(max_cell_w_by_width, max_cell_w_by_height)))
@@ -612,6 +644,8 @@ def render_pdf_page(
         show_thumbnail=show_thumbnail,
         show_crosses=show_crosses,
         fixed_canvas_size=(page_w, page_h),
+        page_margins=(pad_x + axis_pad_x, pad_top, pad_bottom + axis_pad_y),
+        fixed_header_h=header_h,
     )
     page_canvas.save(out_pdf, format="PDF", resolution=float(dpi))
 
