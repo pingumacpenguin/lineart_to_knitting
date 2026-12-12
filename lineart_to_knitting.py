@@ -50,6 +50,7 @@ def closest_css_colour_name(rgb: Tuple[int, int, int]) -> str:
         if dist < best_dist:
             best_dist = dist
             best_name = name
+    # Split camel/concatenated CSS names cleanly where obvious, else title-case
     return best_name.capitalize()
 
 
@@ -142,7 +143,7 @@ def load_palette_json(json_path: str) -> Tuple[List[Tuple[int, int, int]], List[
     names: List[str] = []
     codes: List[Optional[str]] = []
 
-    for item in entries:
+    for idx, item in enumerate(entries):
         rgb = tuple(int(c) for c in item["rgb"][:3])
         name = item.get("name") or closest_css_colour_name(rgb)
         code = item.get("code")
@@ -192,10 +193,12 @@ def prepare_stitch_grid(
     threshold: int = 180,
 ) -> Tuple[np.ndarray, List[Tuple[int, int, int]], List[str], List[str], str]:
     img = Image.open(image_path).convert("RGBA")
+    # Composite alpha onto pure white background
     bg = Image.new("RGBA", img.size, (255, 255, 255, 255))
     img = Image.alpha_composite(bg, img).convert("RGB")
 
     if thicken_lines > 0:
+        # MinFilter dilates dark lines on light backgrounds
         k = 2 * thicken_lines + 1
         img = img.filter(ImageFilter.MinFilter(size=k))
 
@@ -203,6 +206,7 @@ def prepare_stitch_grid(
     orig_w, orig_h = img.size
     height_stitches = max(1, int(round((orig_h / orig_w) * width_stitches * aspect)))
 
+    # Decide mode automatically if requested
     effective_mode = mode
     if mode == "auto":
         if palette_json:
@@ -224,6 +228,7 @@ def prepare_stitch_grid(
         palette_codes = make_two_letter_codes(palette_names)
         return grid, palette_rgb, palette_names, palette_codes, effective_mode
 
+    # Multi-colour / palette quantization
     resized = img.resize((width_stitches, height_stitches), Image.Resampling.LANCZOS)
     arr_rgb = np.asarray(resized, dtype=np.uint8)
 
@@ -237,6 +242,7 @@ def prepare_stitch_grid(
         grid = np.argmin(dist2, axis=-1).astype(np.int32)
         return grid, palette_rgb, palette_names, palette_codes, effective_mode
 
+    # Automatic median-cut quantization to `num_colors`
     quant = resized.quantize(colors=max(2, num_colors), method=Image.Quantize.MEDIANCUT)
     raw_pal = quant.getpalette()[: max(2, num_colors) * 3]
     pal_list = [
@@ -245,6 +251,7 @@ def prepare_stitch_grid(
     ]
     q_arr = np.asarray(quant, dtype=np.int32)
 
+    # Sort palette so lightest / background colour is index 0
     order = sorted(
         range(len(pal_list)),
         key=lambda i: -(0.299 * pal_list[i][0] + 0.587 * pal_list[i][1] + 0.114 * pal_list[i][2]),
@@ -253,6 +260,7 @@ def prepare_stitch_grid(
     grid = np.vectorize(remap.get)(q_arr).astype(np.int32)
     palette_rgb = [pal_list[i] for i in order]
     palette_names = [closest_css_colour_name(rgb) for rgb in palette_rgb]
+    # Disambiguate duplicate CSS names if any
     seen_names: Dict[str, int] = {}
     unique_names: List[str] = []
     for n in palette_names:
@@ -390,6 +398,7 @@ def render_swatch_chart(
     total_stitches = rows * cols
     aspect = STITCH_ASPECT.get(stitch_type, 0.78)
 
+    # Cell pixel dimensions for crisp high-res chart
     cell_h = 24
     cell_w = max(14, int(round(cell_h * aspect)))
     grid_w = cols * cell_w
@@ -402,6 +411,7 @@ def render_swatch_chart(
     axis_font = load_font(14, bold=True)
     preview_font = load_font(14, bold=True)
 
+    # Dynamic legend height so swatches & preview box never clip
     line_h = 38
     legend_rows = len(palette_rgb)
     preview_box_w = max(140, min(240, int(round(grid_w * 0.18))))
@@ -413,6 +423,7 @@ def render_swatch_chart(
     canvas = Image.new("RGB", (canvas_w, canvas_h), (242, 242, 242))
     draw = ImageDraw.Draw(canvas)
 
+    # Draw legend swatches on top-left
     lx = 36
     ly = 24
     radius = 12
@@ -431,6 +442,7 @@ def render_swatch_chart(
         ty = cy - (bb[1] + bb[3]) // 2
         draw.text((lx + radius * 2 + 12, ty), txt, fill=(20, 20, 20), font=key_font)
 
+    # Draw mini preview in top-right
     px2 = canvas_w - 36
     px1 = px2 - preview_box_w
     py1 = 28
@@ -446,6 +458,7 @@ def render_swatch_chart(
     mini_img = Image.fromarray(mini_arr, mode="RGB").resize((preview_box_w, preview_box_h), Image.Resampling.NEAREST)
     canvas.paste(mini_img, (px1, py1))
 
+    # Draw stitch grid cells
     gx0 = margin_x
     gy0 = header_h
     for r in range(rows):
@@ -464,6 +477,7 @@ def render_swatch_chart(
                 draw.line([(x1 + 3, y1 + 3), (x2 - 3, y2 - 3)], fill=x_col, width=2)
                 draw.line([(x1 + 3, y2 - 3), (x2 - 3, y1 + 3)], fill=x_col, width=2)
 
+    # Grid lines & major 10-stitch markers
     for c in range(cols + 1):
         x = gx0 + c * cell_w
         if c % 10 == 0:
@@ -485,6 +499,7 @@ def render_swatch_chart(
             w_line = 1
         draw.line([(gx0, y), (gx0 + grid_w, y)], fill=col, width=w_line)
 
+    # Axis numbers every 10 stitches
     for c in range(10, cols + 1, 10):
         x = gx0 + c * cell_w
         col = (165, 35, 35) if (c // 10) % 2 == 1 else (35, 115, 55)
@@ -687,6 +702,7 @@ def _draw_guide_thumbnail(
     for idx, rgb in enumerate(palette_rgb):
         mini_arr[grid == idx] = rgb
 
+    # Expand along width if aspect < 1 (knit stitches are narrower than tall)
     vis_cols = max(1, int(round(cols * aspect)))
     vis_rows = rows
     vis_img = Image.fromarray(mini_arr, mode="RGB").resize((vis_cols, vis_rows), Image.Resampling.NEAREST)
@@ -728,12 +744,12 @@ def render_knitting_stitch_group_pdf(
     page_w = int(round(pw_in * dpi))
     page_h = int(round(ph_in * dpi))
     pad_x = int(round(0.50 * dpi))
-    pad_y = int(round(0.45 * dpi))
+    pad_y = int(round(0.42 * dpi))
 
-    title_font = load_font(32, bold=True)
-    guide_font = load_font(20, bold=False)
-    guide_bold = load_font(20, bold=True)
-    row_font = load_font(24, bold=True)
+    title_font = load_font(31, bold=True)
+    guide_font = load_font(19, bold=False)
+    guide_bold = load_font(19, bold=True)
+    row_font = load_font(23, bold=True)
     pill_font = load_font(19, bold=True)
     key_code_font = load_font(16, bold=True)
     preview_font = load_font(15, bold=True)
@@ -741,11 +757,12 @@ def render_knitting_stitch_group_pdf(
 
     pill_h = 46
     pill_gap_x = 10
-    wrap_line_step = 56
+    wrap_line_step = 58
     row_step = 66
+    wrapped_row_extra_gap = 10
 
-    thumb_max_w = int(round(page_w * 0.17))
-    thumb_max_h = 230
+    thumb_max_w = int(round(page_w * 0.16))
+    thumb_max_h = 215
 
     pages: List[Image.Image] = []
 
@@ -766,7 +783,8 @@ def render_knitting_stitch_group_pdf(
             label_font=preview_font,
             stitch_type=stitch_type,
         )
-        left_text_max_w = max(300, (thumb_left - 24) - pad_x)
+        thumb_gap = 28
+        left_text_max_w = max(300, (thumb_left - thumb_gap) - pad_x)
 
         if page_num == 1:
             title_lines = _wrap_text_lines(
@@ -777,24 +795,28 @@ def render_knitting_stitch_group_pdf(
             )
             for tline in title_lines:
                 dr.text((pad_x, y), tline, fill=(20, 20, 20), font=title_font)
-                y += 40
-            y += 6
+                y += 38
+            y += 4
 
+            ex_code = palette_codes[0] if palette_codes else "C1"
+            ex_name = palette_names[0] if palette_names else "Color 1"
+            ex_count = min(23, _cols)
             if in_the_round:
                 guide_text = (
                     "How to read: Worked in the round — every row is Right Side (RS, worked right-to-left) and Knit (K). "
                     "Each stitch group has a coloured outer pill with a white centre and black text formatted as "
-                    "COLOUR:K COUNT (e.g. CR:K 23 = 23 Cream knit stitches)."
+                    f"COLOUR:K COUNT (e.g. {ex_code}:K {ex_count} = {ex_count} {ex_name} knit stitches)."
                 )
             else:
                 guide_text = (
                     "How to read: Odd rows are Right Side (RS, worked right-to-left) and Knit (K); even rows are Wrong Side "
                     "(WS, worked left-to-right) and Purl (p). Each stitch group has a coloured outer pill with a white centre "
-                    "and black text formatted as COLOUR:K/p COUNT (e.g. CR:K 23 = 23 Cream knit stitches; CR:p 23 = 23 Cream purl stitches)."
+                    f"and black text formatted as COLOUR:K/p COUNT (e.g. {ex_code}:K {ex_count} = {ex_count} {ex_name} knit stitches; "
+                    f"{ex_code}:p {ex_count} = {ex_count} {ex_name} purl stitches)."
                 )
             for line in _wrap_text_lines(dr, guide_text, guide_font, left_text_max_w):
                 dr.text((pad_x, y), line, fill=(50, 50, 50), font=guide_font)
-                y += 28
+                y += 25
             y += 8
         else:
             dr.text(
@@ -803,28 +825,29 @@ def render_knitting_stitch_group_pdf(
                 fill=(40, 40, 40),
                 font=guide_bold,
             )
-            y += 36
+            y += 32
 
+        # Shade key wraps cleanly alongside thumbnail first, then full width below thumbnail if needed
         dr.text((pad_x, y), "Shade Key:", fill=(25, 25, 25), font=guide_bold)
-        key_indent = pad_x + 122
+        key_indent = pad_x + 118
         kx = key_indent
 
         for rgb, name, code in zip(palette_rgb, palette_names, palette_codes):
             lbl = f"{code} = {name}"
             lbb = dr.textbbox((0, 0), lbl, font=guide_font)
             item_w = 44 + 8 + (lbb[2] - lbb[0]) + 22
-            avail_right = (thumb_left - 24) if y < (thumb_bottom - 10) else (page_w - pad_x)
+            avail_right = (thumb_left - thumb_gap) if y < (thumb_bottom - 10) else (page_w - pad_x)
             if kx + item_w > avail_right and kx > key_indent:
-                y += 38
-                avail_right = (thumb_left - 24) if y < (thumb_bottom - 10) else (page_w - pad_x)
+                y += 35
+                avail_right = (thumb_left - thumb_gap) if y < (thumb_bottom - 10) else (page_w - pad_x)
                 kx = key_indent
 
             lum = 0.299 * rgb[0] + 0.587 * rgb[1] + 0.114 * rgb[2]
-            dr.rounded_rectangle([kx, y - 2, kx + 44, y + 28], radius=8, fill=rgb, outline=(60, 60, 60), width=2)
+            dr.rounded_rectangle([kx, y - 2, kx + 44, y + 27], radius=8, fill=rgb, outline=(60, 60, 60), width=2)
             c_col = (255, 255, 255) if lum < 125 else (20, 20, 20)
             cbb = dr.textbbox((0, 0), code, font=key_code_font)
             dr.text(
-                (kx + 22 - (cbb[0] + cbb[2]) // 2, y + 13 - (cbb[1] + cbb[3]) // 2),
+                (kx + 22 - (cbb[0] + cbb[2]) // 2, y + 12 - (cbb[1] + cbb[3]) // 2),
                 code,
                 fill=c_col,
                 font=key_code_font,
@@ -832,14 +855,14 @@ def render_knitting_stitch_group_pdf(
             dr.text((kx + 52, y + 1), lbl, fill=(30, 30, 30), font=guide_font)
             kx += item_w
 
-        y = max(y + 44, thumb_bottom + 18)
+        y = max(y + 38, thumb_bottom + 14)
         dr.line([(pad_x, y), (page_w - pad_x, y)], fill=(200, 200, 200), width=2)
-        y += 28
+        y += 22
         return pg, dr, y
 
     page_num = 1
     page, draw, y = start_new_page(page_num)
-    bottom_limit = page_h - pad_y - 40
+    bottom_limit = page_h - pad_y - 36
 
     sample_lbl = f"Row {rows:03d} [WS (L->R) Purl]:"
     sbb = draw.textbbox((0, 0), sample_lbl, font=row_font)
@@ -870,11 +893,28 @@ def render_knitting_stitch_group_pdf(
                 sim_x = indent_x
             sim_x += bw + pill_gap_x
 
-        needed_h = row_step + (lines_needed - 1) * wrap_line_step
+        extra_wrap = wrapped_row_extra_gap if lines_needed > 1 else 0
+        needed_h = row_step + (lines_needed - 1) * wrap_line_step + extra_wrap
         if y + needed_h > bottom_limit:
             pages.append(page)
             page_num += 1
             page, draw, y = start_new_page(page_num)
+
+        row_top = y - 3
+        row_bottom = y + needed_h - 9
+        if r_num % 2 == 0:
+            draw.rounded_rectangle(
+                [pad_x - 10, row_top, page_w - pad_x + 10, row_bottom],
+                radius=10,
+                fill=(239, 241, 244),
+            )
+        if lines_needed > 1:
+            # Subtle left accent bar on multi-line dense rows so wrapped lines stay visually grouped
+            draw.rounded_rectangle(
+                [pad_x - 10, row_top + 4, pad_x - 4, row_bottom - 4],
+                radius=3,
+                fill=(130, 145, 165),
+            )
 
         label = f"Row {r_num:03d} [{direction}]:"
         draw.text((pad_x, y + 10), label, fill=(25, 25, 25), font=row_font)
@@ -890,7 +930,7 @@ def render_knitting_stitch_group_pdf(
             drawn_w = _draw_stitch_group_pill(page, cx, cy, pill_h, palette_rgb[val], b_text, pill_font)
             cx += drawn_w + pill_gap_x
 
-        y = max(y + row_step, cy + 38)
+        y = max(y + row_step + extra_wrap, cy + 40 + extra_wrap)
 
     pages.append(page)
 
@@ -915,9 +955,6 @@ def render_knitting_stitch_group_pdf(
     )
 
 
-# ---------------------------------------------------------------------------
-# Command-line interface
-# ---------------------------------------------------------------------------
 def parse_args() -> argparse.Namespace:
     parser = argparse.ArgumentParser(
         description="Convert line art or colour artwork into knitting, single-crochet, or cross-stitch patterns."
@@ -1035,6 +1072,7 @@ def main() -> None:
 
     generated_files = [out_jpg, f"pdf={out_pdf} ({args.page_size})", out_txt, out_csv]
 
+    # Visual row-by-row stitch group PDF is generated exclusively for knitting patterns
     if args.stitch_type == "knit" and not args.no_stitch_groups:
         render_knitting_stitch_group_pdf(
             grid=grid,
