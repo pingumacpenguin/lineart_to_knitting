@@ -1,0 +1,9 @@
+__pycache__/
+*.egg-info/
+dist/
+build/
+
+# Ignore scratch test outputs unless explicitly added under examples/
+*_test_*
+Highland*
+highlan*

@@ -1,139 +1,109 @@
-Grid: 80 stitches wide x 136 rows high (10880 total stitches)
-Legend: 0=White (255,255,255) (6896 Stitches, 63.4%) | 1=MistyRose (250,220,214) (214 Stitches, 2.0%) | 2=LightPink (247,185,173) (167 Stitches, 1.5%) | 3=LightCoral (240,138,121) (183 Stitches, 1.7%) | 4=IndianRed (219,81,67) (212 Stitches, 1.9%) | 5=OrangeRed (250,54,6) (1911 Stitches, 17.6%) | 6=Red (205,4,3) (850 Stitches, 7.8%) | 7=Black (0,0,1) (447 Stitches, 4.1%)
+Grid: 80 stitches wide x 106 rows high (8480 total stitches)
+Legend: 0=Cream [CR] (250,250,250) (5569 Stitches, 65.7%) | 1=Fox Rust [FR] (224,78,24) (2274 Stitches, 26.8%) | 2=Charcoal [CH] (32,32,32) (336 Stitches, 4.0%) | 3=Warm Peach [WP] (242,166,128) (214 Stitches, 2.5%) | 4=Deep Russet [DR] (156,46,18) (87 Stitches, 1.0%)
 ------------------------------------------------------------------------
-Row 001 [RS (R->L)]: 80x White
-Row 002 [WS (L->R)]: 80x White
-Row 003 [RS (R->L)]: 80x White
-Row 004 [WS (L->R)]: 80x White
-Row 005 [RS (R->L)]: 80x White
-Row 006 [WS (L->R)]: 80x White
-Row 007 [RS (R->L)]: 80x White
-Row 008 [WS (L->R)]: 80x White
-Row 009 [RS (R->L)]: 80x White
-Row 010 [WS (L->R)]: 80x White
-Row 011 [RS (R->L)]: 80x White
-Row 012 [WS (L->R)]: 23x White, 6x MistyRose, 1x LightPink, 9x LightCoral, 1x LightPink, 4x MistyRose, 2x LightPink, 10x LightCoral, 1x LightPink, 1x MistyRose, 22x White
-Row 013 [RS (R->L)]: 20x White, 1x MistyRose, 1x LightCoral, 1x IndianRed, 13x Red, 4x OrangeRed, 13x Red, 1x OrangeRed, 2x Red, 2x IndianRed, 1x MistyRose, 21x White
-Row 014 [WS (L->R)]: 20x White, 1x LightPink, 1x IndianRed, 37x Red, 1x IndianRed, 1x MistyRose, 19x White
-Row 015 [RS (R->L)]: 18x White, 1x LightPink, 1x IndianRed, 2x Red, 4x OrangeRed, 14x Red, 3x OrangeRed, 2x Red, 1x OrangeRed, 14x Red, 1x IndianRed, 1x MistyRose, 18x White
-Row 016 [WS (L->R)]: 18x White, 1x IndianRed, 14x Red, 2x OrangeRed, 2x Red, 6x OrangeRed, 3x Red, 2x IndianRed, 2x Black, 5x Red, 5x OrangeRed, 1x Red, 1x OrangeRed, 1x LightPink, 17x White
-Row 017 [RS (R->L)]: 16x White, 1x MistyRose, 1x IndianRed, 1x Red, 4x OrangeRed, 4x Red, 7x Black, 3x Red, 2x OrangeRed, 1x Red, 3x OrangeRed, 1x Red, 2x OrangeRed, 4x Red, 1x Black, 11x Red, 1x LightCoral, 17x White
-Row 018 [WS (L->R)]: 16x White, 1x MistyRose, 9x Red, 6x Black, 3x Red, 5x OrangeRed, 5x Red, 9x Black, 2x Red, 5x OrangeRed, 2x Red, 1x LightCoral, 16x White
-Row 019 [RS (R->L)]: 15x White, 1x MistyRose, 1x OrangeRed, 1x Red, 6x OrangeRed, 3x Red, 9x Black, 3x Red, 6x OrangeRed, 2x Red, 7x Black, 4x Red, 2x OrangeRed, 3x Red, 1x IndianRed, 16x White
-Row 020 [WS (L->R)]: 15x White, 1x LightCoral, 3x Red, 3x OrangeRed, 4x Red, 8x Black, 2x Red, 5x OrangeRed, 2x Red, 10x Black, 3x Red, 8x OrangeRed, 1x LightCoral, 15x White
-Row 021 [RS (R->L)]: 14x White, 1x MistyRose, 1x IndianRed, 9x OrangeRed, 3x Red, 9x Black, 2x Red, 2x OrangeRed, 1x Red, 2x OrangeRed, 2x Red, 8x Black, 3x Red, 5x OrangeRed, 2x Red, 1x IndianRed, 15x White
-Row 022 [WS (L->R)]: 14x White, 1x LightPink, 3x Red, 1x OrangeRed, 3x Red, 1x OrangeRed, 3x Red, 8x Black, 2x Red, 2x OrangeRed, 1x Red, 2x OrangeRed, 2x Red, 7x Black, 4x Red, 11x OrangeRed, 1x LightCoral, 14x White
-Row 023 [RS (R->L)]: 14x White, 1x IndianRed, 13x OrangeRed, 2x Red, 7x Black, 2x Red, 1x OrangeRed, 2x Red, 2x OrangeRed, 2x Red, 7x Black, 4x Red, 1x OrangeRed, 3x Red, 1x OrangeRed, 3x Red, 1x LightCoral, 14x White
-Row 024 [WS (L->R)]: 14x White, 1x LightCoral, 3x Red, 2x OrangeRed, 2x Red, 3x OrangeRed, 2x Red, 7x Black, 2x Red, 2x OrangeRed, 2x Red, 1x OrangeRed, 2x Red, 6x Black, 3x Red, 13x OrangeRed, 1x IndianRed, 1x MistyRose, 13x White
-Row 025 [RS (R->L)]: 13x White, 1x MistyRose, 13x OrangeRed, 3x Red, 7x Black, 2x Red, 1x OrangeRed, 2x Red, 1x OrangeRed, 3x Red, 6x Black, 3x Red, 8x OrangeRed, 2x Red, 1x IndianRed, 14x White
-Row 026 [WS (L->R)]: 13x White, 1x MistyRose, 1x IndianRed, 4x Red, 7x OrangeRed, 2x Red, 6x Black, 3x Red, 1x OrangeRed, 2x Red, 2x OrangeRed, 1x Red, 7x Black, 2x Red, 13x OrangeRed, 1x IndianRed, 1x MistyRose, 13x White
-Row 027 [RS (R->L)]: 13x White, 1x MistyRose, 1x IndianRed, 14x OrangeRed, 1x Red, 7x Black, 1x Red, 2x OrangeRed, 3x Red, 2x OrangeRed, 1x Red, 6x Black, 2x Red, 2x OrangeRed, 1x Red, 3x OrangeRed, 5x Red, 1x IndianRed, 1x MistyRose, 13x White
-Row 028 [WS (L->R)]: 13x White, 1x MistyRose, 1x IndianRed, 4x Red, 4x OrangeRed, 5x Red, 6x Black, 1x Red, 2x OrangeRed, 3x Red, 1x OrangeRed, 3x Red, 6x Black, 1x Red, 15x OrangeRed, 1x MistyRose, 13x White
-Row 029 [RS (R->L)]: 13x White, 1x LightPink, 1x OrangeRed, 1x Red, 10x OrangeRed, 1x Red, 1x OrangeRed, 2x Red, 6x Black, 2x Red, 1x OrangeRed, 2x Red, 4x OrangeRed, 1x Red, 6x Black, 4x Red, 4x OrangeRed, 5x Red, 1x IndianRed, 1x MistyRose, 13x White
-Row 030 [WS (L->R)]: 14x White, 1x LightCoral, 5x Red, 4x OrangeRed, 4x Red, 6x Black, 4x Red, 1x OrangeRed, 2x Red, 1x OrangeRed, 2x Red, 7x Black, 3x Red, 12x OrangeRed, 1x LightPink, 13x White
-Row 031 [RS (R->L)]: 13x White, 1x LightPink, 13x OrangeRed, 2x Red, 7x Black, 5x Red, 1x OrangeRed, 4x Red, 6x Black, 4x Red, 4x OrangeRed, 5x Red, 1x LightCoral, 14x White
-Row 032 [WS (L->R)]: 14x White, 1x LightCoral, 6x Red, 5x OrangeRed, 2x Red, 6x Black, 4x Red, 2x OrangeRed, 4x Red, 7x Black, 2x Red, 13x OrangeRed, 1x LightPink, 13x White
-Row 033 [RS (R->L)]: 13x White, 1x LightCoral, 5x OrangeRed, 1x Red, 5x OrangeRed, 1x Red, 1x OrangeRed, 2x Red, 6x Black, 4x Red, 1x OrangeRed, 1x LightCoral, 1x OrangeRed, 4x Red, 6x Black, 10x Red, 1x OrangeRed, 2x Red, 1x MistyRose, 14x White
-Row 034 [WS (L->R)]: 14x White, 1x MistyRose, 1x IndianRed, 1x Red, 1x OrangeRed, 9x Red, 6x Black, 5x Red, 1x IndianRed, 1x MistyRose, 1x IndianRed, 2x Red, 2x LightCoral, 6x Black, 3x Red, 11x OrangeRed, 1x IndianRed, 1x MistyRose, 13x White
-Row 035 [RS (R->L)]: 13x White, 1x LightPink, 1x IndianRed, 11x OrangeRed, 2x Red, 7x Black, 2x MistyRose, 1x IndianRed, 1x Red, 1x LightCoral, 1x White, 1x IndianRed, 4x Red, 6x Black, 3x Red, 2x OrangeRed, 5x Red, 1x OrangeRed, 1x Red, 1x LightCoral, 15x White
-Row 036 [WS (L->R)]: 15x White, 1x LightPink, 7x Red, 2x OrangeRed, 2x Red, 6x Black, 3x Red, 1x OrangeRed, 1x IndianRed, 1x LightCoral, 1x White, 1x LightCoral, 1x Red, 1x LightCoral, 1x White, 1x MistyRose, 7x Black, 2x Red, 10x OrangeRed, 1x IndianRed, 2x LightPink, 13x White
-Row 037 [RS (R->L)]: 13x White, 1x MistyRose, 1x LightPink, 2x OrangeRed, 1x Red, 7x OrangeRed, 2x Red, 8x Black, 1x MistyRose, 1x White, 1x MistyRose, 1x LightCoral, 1x MistyRose, 3x White, 1x LightCoral, 3x Red, 6x Black, 2x Red, 3x OrangeRed, 6x Red, 1x MistyRose, 15x White
-Row 038 [WS (L->R)]: 15x White, 1x MistyRose, 2x Red, 7x OrangeRed, 2x Red, 6x Black, 2x Red, 1x IndianRed, 1x MistyRose, 8x White, 1x IndianRed, 7x Black, 2x Red, 10x OrangeRed, 1x IndianRed, 1x LightCoral, 13x White
-Row 039 [RS (R->L)]: 13x White, 1x LightCoral, 1x IndianRed, 9x OrangeRed, 2x Red, 8x Black, 1x IndianRed, 9x White, 1x LightPink, 1x Red, 7x Black, 2x Red, 7x OrangeRed, 2x Red, 1x MistyRose, 15x White
-Row 040 [WS (L->R)]: 15x White, 1x MistyRose, 3x Red, 6x OrangeRed, 2x Red, 7x Black, 1x LightPink, 10x White, 1x LightCoral, 8x Black, 2x Red, 2x OrangeRed, 2x Red, 2x OrangeRed, 1x Red, 2x OrangeRed, 1x LightCoral, 1x MistyRose, 13x White
-Row 041 [RS (R->L)]: 14x White, 1x IndianRed, 1x OrangeRed, 2x Red, 5x OrangeRed, 3x Red, 5x Black, 2x Red, 1x Black, 1x LightPink, 11x White, 1x LightCoral, 6x Black, 3x Red, 3x OrangeRed, 5x Red, 1x MistyRose, 15x White
-Row 042 [WS (L->R)]: 15x White, 1x MistyRose, 5x Red, 3x OrangeRed, 2x Red, 7x Black, 1x IndianRed, 11x White, 1x LightPink, 4x Red, 5x Black, 2x Red, 5x OrangeRed, 2x Red, 1x IndianRed, 1x MistyRose, 14x White
-Row 043 [RS (R->L)]: 15x White, 1x LightCoral, 7x OrangeRed, 2x Red, 5x Black, 4x Red, 1x LightPink, 11x White, 1x IndianRed, 7x Black, 2x Red, 4x OrangeRed, 4x Red, 1x MistyRose, 15x White
-Row 044 [WS (L->R)]: 16x White, 1x IndianRed, 1x Red, 3x OrangeRed, 1x Red, 2x OrangeRed, 2x Red, 7x Black, 1x LightCoral, 11x White, 1x LightPink, 5x Red, 2x Black, 1x Red, 1x Black, 3x Red, 6x OrangeRed, 1x IndianRed, 15x White
-Row 045 [RS (R->L)]: 14x White, 1x LightPink, 2x OrangeRed, 1x Red, 5x OrangeRed, 1x Red, 2x Black, 7x Red, 1x IndianRed, 1x MistyRose, 11x White, 1x LightCoral, 7x Black, 2x Red, 2x OrangeRed, 1x Red, 2x OrangeRed, 2x Red, 1x IndianRed, 16x White
-Row 046 [WS (L->R)]: 16x White, 1x IndianRed, 2x Red, 4x OrangeRed, 3x Red, 7x Black, 1x LightCoral, 12x White, 1x IndianRed, 1x Red, 1x OrangeRed, 6x Red, 1x Black, 2x Red, 7x OrangeRed, 1x LightPink, 14x White
-Row 047 [RS (R->L)]: 15x White, 1x IndianRed, 6x OrangeRed, 4x Red, 2x OrangeRed, 2x Red, 2x OrangeRed, 1x Red, 1x IndianRed, 12x White, 1x IndianRed, 8x Black, 8x Red, 1x IndianRed, 16x White
-Row 048 [WS (L->R)]: 16x White, 1x LightPink, 8x Red, 7x Black, 1x Red, 1x IndianRed, 12x White, 1x LightPink, 2x Red, 1x OrangeRed, 2x Red, 3x OrangeRed, 3x Red, 6x OrangeRed, 1x LightCoral, 15x White
-Row 049 [RS (R->L)]: 15x White, 1x LightPink, 6x OrangeRed, 1x Red, 8x OrangeRed, 2x Red, 1x LightCoral, 12x White, 1x MistyRose, 1x Red, 7x Black, 8x Red, 1x LightPink, 16x White
-Row 050 [WS (L->R)]: 16x White, 1x MistyRose, 1x IndianRed, 1x Red, 3x OrangeRed, 3x Red, 6x Black, 1x Red, 1x IndianRed, 1x MistyRose, 12x White, 1x LightPink, 3x Red, 3x OrangeRed, 1x Red, 6x OrangeRed, 2x Red, 1x OrangeRed, 1x IndianRed, 1x MistyRose, 15x White
-Row 051 [RS (R->L)]: 16x White, 1x LightPink, 1x OrangeRed, 1x Red, 8x OrangeRed, 1x Red, 1x OrangeRed, 3x Red, 1x IndianRed, 1x MistyRose, 13x White, 1x LightPink, 1x Red, 2x Black, 2x Red, 2x Black, 7x Red, 1x IndianRed, 17x White
-Row 052 [WS (L->R)]: 17x White, 1x LightPink, 3x Red, 1x OrangeRed, 3x Red, 1x Black, 6x Red, 1x MistyRose, 14x White, 1x LightPink, 1x IndianRed, 2x Red, 12x OrangeRed, 1x LightPink, 16x White
-Row 053 [RS (R->L)]: 15x White, 1x LightPink, 1x LightCoral, 11x OrangeRed, 2x Red, 1x IndianRed, 1x MistyRose, 15x White, 1x MistyRose, 1x IndianRed, 12x Red, 1x OrangeRed, 1x MistyRose, 17x White
-Row 054 [WS (L->R)]: 18x White, 1x LightCoral, 12x Red, 1x IndianRed, 17x White, 1x LightCoral, 2x Red, 12x OrangeRed, 1x LightCoral, 15x White
-Row 055 [RS (R->L)]: 15x White, 1x MistyRose, 1x IndianRed, 11x OrangeRed, 1x Red, 1x OrangeRed, 1x LightPink, 17x White, 1x LightPink, 1x IndianRed, 1x OrangeRed, 10x Red, 1x LightCoral, 18x White
-Row 056 [WS (L->R)]: 18x White, 1x LightCoral, 4x Red, 3x OrangeRed, 3x Red, 1x LightCoral, 1x MistyRose, 19x White, 1x IndianRed, 2x Red, 10x OrangeRed, 1x LightCoral, 16x White
-Row 057 [RS (R->L)]: 16x White, 1x MistyRose, 1x LightCoral, 9x OrangeRed, 1x Red, 1x OrangeRed, 1x MistyRose, 20x White, 1x MistyRose, 1x IndianRed, 2x Red, 3x OrangeRed, 1x Red, 1x OrangeRed, 2x Red, 1x LightCoral, 18x White
-Row 058 [WS (L->R)]: 18x White, 1x LightCoral, 9x Red, 1x LightCoral, 22x White, 1x LightCoral, 1x Red, 9x OrangeRed, 1x LightCoral, 1x MistyRose, 16x White
-Row 059 [RS (R->L)]: 16x White, 1x MistyRose, 11x OrangeRed, 1x LightPink, 22x White, 1x MistyRose, 1x OrangeRed, 2x Red, 1x OrangeRed, 3x Red, 1x OrangeRed, 1x Red, 1x IndianRed, 1x MistyRose, 17x White
-Row 060 [WS (L->R)]: 17x White, 1x MistyRose, 1x OrangeRed, 5x Red, 2x OrangeRed, 1x Red, 1x IndianRed, 23x White, 1x MistyRose, 1x IndianRed, 2x Red, 8x OrangeRed, 1x LightCoral, 16x White
-Row 061 [RS (R->L)]: 16x White, 1x LightPink, 10x OrangeRed, 1x LightPink, 24x White, 1x IndianRed, 1x Red, 2x OrangeRed, 6x Red, 1x LightPink, 17x White
-Row 062 [WS (L->R)]: 17x White, 1x LightPink, 2x Red, 1x OrangeRed, 1x Red, 4x OrangeRed, 1x Red, 1x IndianRed, 25x White, 1x MistyRose, 1x LightPink, 8x OrangeRed, 1x LightCoral, 16x White
-Row 063 [RS (R->L)]: 16x White, 1x LightPink, 6x OrangeRed, 1x Red, 1x IndianRed, 1x MistyRose, 26x White, 1x IndianRed, 1x Red, 4x OrangeRed, 1x Red, 1x OrangeRed, 2x Red, 1x IndianRed, 1x MistyRose, 16x White
-Row 064 [WS (L->R)]: 16x White, 1x LightPink, 3x Red, 5x OrangeRed, 2x Red, 1x IndianRed, 27x White, 1x LightCoral, 1x Red, 6x OrangeRed, 1x MistyRose, 16x White
-Row 065 [RS (R->L)]: 16x White, 1x LightPink, 6x OrangeRed, 1x Red, 1x IndianRed, 1x MistyRose, 26x White, 1x IndianRed, 3x Red, 5x OrangeRed, 2x Red, 1x LightPink, 16x White
-Row 066 [WS (L->R)]: 16x White, 1x LightPink, 2x Red, 6x OrangeRed, 2x Red, 1x IndianRed, 26x White, 1x LightPink, 1x OrangeRed, 1x Red, 6x OrangeRed, 1x LightPink, 16x White
-Row 067 [RS (R->L)]: 16x White, 1x LightCoral, 8x OrangeRed, 1x LightPink, 25x White, 1x MistyRose, 1x IndianRed, 2x Red, 5x OrangeRed, 3x Red, 1x LightPink, 16x White
-Row 068 [WS (L->R)]: 16x White, 1x LightPink, 4x Red, 4x OrangeRed, 1x Red, 1x OrangeRed, 1x LightPink, 26x White, 1x LightCoral, 8x OrangeRed, 1x IndianRed, 16x White
-Row 069 [RS (R->L)]: 16x White, 1x IndianRed, 8x OrangeRed, 1x IndianRed, 27x White, 1x IndianRed, 1x Red, 3x OrangeRed, 5x Red, 1x LightPink, 16x White
-Row 070 [WS (L->R)]: 16x White, 1x LightPink, 5x Red, 3x OrangeRed, 1x Red, 1x IndianRed, 26x White, 1x MistyRose, 1x IndianRed, 8x OrangeRed, 1x IndianRed, 16x White
-Row 071 [RS (R->L)]: 16x White, 1x IndianRed, 8x OrangeRed, 1x LightCoral, 27x White, 1x IndianRed, 1x Red, 6x OrangeRed, 1x Red, 1x OrangeRed, 1x MistyRose, 16x White
-Row 072 [WS (L->R)]: 17x White, 1x IndianRed, 1x Red, 8x OrangeRed, 1x MistyRose, 26x White, 1x MistyRose, 8x OrangeRed, 1x IndianRed, 16x White
-Row 073 [RS (R->L)]: 16x White, 1x LightCoral, 8x OrangeRed, 1x LightPink, 26x White, 1x LightPink, 1x Red, 7x OrangeRed, 1x Red, 1x IndianRed, 17x White
-Row 074 [WS (L->R)]: 17x White, 1x IndianRed, 1x Red, 8x OrangeRed, 1x LightCoral, 26x White, 1x LightCoral, 8x OrangeRed, 1x LightPink, 16x White
-Row 075 [RS (R->L)]: 16x White, 1x LightPink, 8x OrangeRed, 1x IndianRed, 1x MistyRose, 25x White, 1x LightCoral, 7x OrangeRed, 2x Red, 1x LightCoral, 17x White
-Row 076 [WS (L->R)]: 17x White, 1x LightPink, 9x OrangeRed, 1x IndianRed, 1x MistyRose, 24x White, 1x MistyRose, 1x IndianRed, 8x OrangeRed, 1x MistyRose, 16x White
-Row 077 [RS (R->L)]: 16x White, 1x MistyRose, 1x IndianRed, 8x OrangeRed, 1x LightPink, 24x White, 1x MistyRose, 10x OrangeRed, 1x MistyRose, 17x White
-Row 078 [WS (L->R)]: 17x White, 1x MistyRose, 1x IndianRed, 9x OrangeRed, 1x LightCoral, 23x White, 1x MistyRose, 1x IndianRed, 9x OrangeRed, 1x MistyRose, 16x White
-Row 079 [RS (R->L)]: 17x White, 1x LightPink, 9x OrangeRed, 1x LightCoral, 22x White, 1x MistyRose, 1x IndianRed, 9x OrangeRed, 1x LightCoral, 18x White
-Row 080 [WS (L->R)]: 18x White, 1x MistyRose, 10x OrangeRed, 1x LightCoral, 20x White, 1x MistyRose, 1x IndianRed, 10x OrangeRed, 1x MistyRose, 17x White
-Row 081 [RS (R->L)]: 16x White, 1x MistyRose, 1x LightCoral, 11x OrangeRed, 1x LightPink, 19x White, 1x MistyRose, 10x OrangeRed, 1x IndianRed, 19x White
-Row 082 [WS (L->R)]: 19x White, 1x LightCoral, 10x OrangeRed, 1x LightCoral, 19x White, 1x MistyRose, 1x IndianRed, 10x OrangeRed, 1x IndianRed, 1x LightPink, 16x White
-Row 083 [RS (R->L)]: 17x White, 1x LightPink, 1x LightCoral, 9x OrangeRed, 1x IndianRed, 1x MistyRose, 18x White, 1x LightPink, 11x OrangeRed, 1x LightPink, 19x White
-Row 084 [WS (L->R)]: 19x White, 1x MistyRose, 1x IndianRed, 11x OrangeRed, 1x LightPink, 17x White, 1x LightCoral, 10x OrangeRed, 1x LightCoral, 18x White
-Row 085 [RS (R->L)]: 18x White, 1x LightCoral, 11x OrangeRed, 1x LightPink, 16x White, 1x LightCoral, 1x OrangeRed, 1x Red, 9x OrangeRed, 1x IndianRed, 20x White
-Row 086 [WS (L->R)]: 20x White, 1x LightCoral, 11x OrangeRed, 1x LightPink, 16x White, 1x LightPink, 9x OrangeRed, 1x IndianRed, 1x LightPink, 1x MistyRose, 18x White
-Row 087 [RS (R->L)]: 18x White, 1x MistyRose, 1x LightCoral, 8x OrangeRed, 1x IndianRed, 1x LightPink, 18x White, 1x LightPink, 11x OrangeRed, 1x MistyRose, 19x White
-Row 088 [WS (L->R)]: 19x White, 1x LightCoral, 9x OrangeRed, 1x IndianRed, 1x LightPink, 20x White, 1x MistyRose, 1x IndianRed, 8x OrangeRed, 1x LightPink, 18x White
-Row 089 [RS (R->L)]: 17x White, 1x LightPink, 2x OrangeRed, 4x IndianRed, 2x LightCoral, 1x LightPink, 1x MistyRose, 23x White, 1x LightPink, 1x IndianRed, 8x OrangeRed, 1x MistyRose, 18x White
-Row 090 [WS (L->R)]: 16x White, 1x MistyRose, 1x LightCoral, 1x IndianRed, 1x OrangeRed, 1x Red, 2x OrangeRed, 2x IndianRed, 1x LightPink, 1x MistyRose, 12x White, 1x MistyRose, 2x IndianRed, 1x MistyRose, 17x White, 1x MistyRose, 1x LightCoral, 1x LightPink, 17x White
-Row 091 [RS (R->L)]: 10x White, 1x LightPink, 1x LightCoral, 1x MistyRose, 23x White, 1x MistyRose, 1x IndianRed, 2x Black, 1x LightCoral, 1x MistyRose, 14x White, 3x MistyRose, 3x LightPink, 1x LightCoral, 1x MistyRose, 2x White, 2x LightPink, 1x MistyRose, 11x White
-Row 092 [WS (L->R)]: 10x White, 1x LightPink, 1x OrangeRed, 1x Red, 1x IndianRed, 1x MistyRose, 22x White, 1x MistyRose, 1x IndianRed, 1x Red, 3x Black, 1x IndianRed, 1x MistyRose, 22x White, 1x MistyRose, 1x LightCoral, 1x OrangeRed, 1x IndianRed, 1x MistyRose, 8x White
-Row 093 [RS (R->L)]: 8x White, 1x LightCoral, 2x OrangeRed, 1x LightCoral, 23x White, 1x LightPink, 1x Red, 4x Black, 1x Red, 1x LightPink, 23x White, 1x LightPink, 1x IndianRed, 1x Red, 1x OrangeRed, 1x LightPink, 9x White
-Row 094 [WS (L->R)]: 9x White, 1x IndianRed, 1x Red, 1x OrangeRed, 1x IndianRed, 1x MistyRose, 23x White, 1x IndianRed, 5x Black, 1x Red, 1x LightCoral, 23x White, 1x MistyRose, 1x IndianRed, 2x OrangeRed, 1x MistyRose, 7x White
-Row 095 [RS (R->L)]: 7x White, 1x LightPink, 2x OrangeRed, 1x IndianRed, 1x MistyRose, 23x White, 1x LightPink, 6x Red, 1x LightCoral, 23x White, 1x MistyRose, 1x LightCoral, 1x OrangeRed, 1x Red, 1x IndianRed, 9x White
-Row 096 [WS (L->R)]: 9x White, 1x LightCoral, 2x OrangeRed, 1x LightCoral, 1x MistyRose, 23x White, 1x MistyRose, 2x OrangeRed, 4x Red, 1x LightPink, 22x White, 1x MistyRose, 1x IndianRed, 3x OrangeRed, 1x LightPink, 7x White
-Row 097 [RS (R->L)]: 8x White, 1x LightCoral, 3x OrangeRed, 1x IndianRed, 1x MistyRose, 21x White, 1x LightPink, 6x OrangeRed, 1x MistyRose, 22x White, 1x MistyRose, 1x IndianRed, 2x Red, 1x OrangeRed, 1x LightPink, 9x White
-Row 098 [WS (L->R)]: 10x White, 1x LightCoral, 3x OrangeRed, 1x MistyRose, 22x White, 1x LightPink, 6x OrangeRed, 1x LightPink, 20x White, 1x MistyRose, 1x LightCoral, 2x OrangeRed, 1x LightCoral, 1x LightPink, 1x MistyRose, 8x White
-Row 099 [RS (R->L)]: 11x White, 1x LightCoral, 3x OrangeRed, 1x LightCoral, 19x White, 1x LightPink, 6x OrangeRed, 1x LightCoral, 22x White, 1x LightPink, 2x OrangeRed, 1x LightCoral, 11x White
-Row 100 [WS (L->R)]: 12x White, 1x MistyRose, 1x LightCoral, 1x IndianRed, 1x LightCoral, 1x MistyRose, 20x White, 1x LightCoral, 6x OrangeRed, 1x LightCoral, 18x White, 1x LightCoral, 2x OrangeRed, 1x IndianRed, 1x LightPink, 1x MistyRose, 11x White
-Row 101 [RS (R->L)]: 13x White, 1x LightPink, 3x OrangeRed, 1x LightCoral, 16x White, 1x MistyRose, 1x IndianRed, 7x OrangeRed, 1x MistyRose, 18x White, 1x MistyRose, 2x IndianRed, 1x MistyRose, 14x White
-Row 102 [WS (L->R)]: 15x White, 1x MistyRose, 1x IndianRed, 1x OrangeRed, 1x LightCoral, 10x White, 1x MistyRose, 6x White, 1x LightPink, 8x OrangeRed, 1x LightPink, 5x White, 1x MistyRose, 1x LightPink, 1x MistyRose, 7x White, 1x LightCoral, 4x OrangeRed, 1x LightCoral, 13x White
-Row 103 [RS (R->L)]: 13x White, 1x MistyRose, 1x LightPink, 4x OrangeRed, 1x LightCoral, 6x White, 1x LightCoral, 1x Black, 1x IndianRed, 5x White, 1x LightCoral, 8x OrangeRed, 1x LightCoral, 1x MistyRose, 4x White, 1x LightCoral, 2x Black, 1x MistyRose, 7x White, 1x LightCoral, 2x OrangeRed, 1x LightPink, 16x White
-Row 104 [WS (L->R)]: 17x White, 1x IndianRed, 2x OrangeRed, 1x LightCoral, 6x White, 1x LightPink, 2x Black, 1x IndianRed, 4x White, 1x LightPink, 10x OrangeRed, 1x LightCoral, 3x White, 1x MistyRose, 3x Black, 1x MistyRose, 4x White, 1x LightCoral, 4x OrangeRed, 1x LightCoral, 15x White
-Row 105 [RS (R->L)]: 16x White, 1x LightCoral, 4x OrangeRed, 1x LightCoral, 4x White, 2x IndianRed, 1x LightPink, 3x White, 1x MistyRose, 12x OrangeRed, 1x LightPink, 3x White, 1x MistyRose, 2x Black, 1x MistyRose, 4x White, 1x MistyRose, 1x LightCoral, 3x OrangeRed, 1x LightCoral, 17x White
-Row 106 [WS (L->R)]: 17x White, 1x LightPink, 4x OrangeRed, 1x IndianRed, 1x LightPink, 4x White, 2x LightPink, 2x White, 1x MistyRose, 1x LightPink, 13x OrangeRed, 1x IndianRed, 1x LightPink, 7x White, 1x LightPink, 1x IndianRed, 5x OrangeRed, 1x LightPink, 16x White
-Row 107 [RS (R->L)]: 16x White, 1x LightPink, 7x OrangeRed, 1x IndianRed, 1x LightPink, 3x MistyRose, 1x LightPink, 1x LightCoral, 16x OrangeRed, 1x IndianRed, 1x LightCoral, 2x LightPink, 3x MistyRose, 1x LightPink, 1x IndianRed, 6x OrangeRed, 1x LightPink, 17x White
-Row 108 [WS (L->R)]: 17x White, 1x LightCoral, 45x OrangeRed, 1x LightCoral, 16x White
-Row 109 [RS (R->L)]: 15x White, 1x MistyRose, 46x OrangeRed, 1x IndianRed, 17x White
-Row 110 [WS (L->R)]: 16x White, 1x LightPink, 3x OrangeRed, 1x LightPink, 1x LightCoral, 37x OrangeRed, 1x IndianRed, 1x MistyRose, 1x LightCoral, 2x OrangeRed, 1x LightCoral, 15x White
-Row 111 [RS (R->L)]: 15x White, 1x LightCoral, 1x OrangeRed, 1x IndianRed, 1x MistyRose, 1x White, 1x LightCoral, 37x OrangeRed, 1x MistyRose, 1x White, 1x LightCoral, 1x OrangeRed, 1x Red, 1x LightCoral, 16x White
-Row 112 [WS (L->R)]: 16x White, 1x IndianRed, 1x Red, 1x OrangeRed, 1x MistyRose, 2x White, 1x LightCoral, 35x OrangeRed, 1x LightCoral, 3x White, 1x LightCoral, 1x OrangeRed, 1x IndianRed, 1x MistyRose, 14x White
-Row 113 [RS (R->L)]: 14x White, 1x MistyRose, 1x OrangeRed, 1x IndianRed, 4x White, 1x MistyRose, 35x OrangeRed, 1x LightPink, 3x White, 1x LightCoral, 1x Red, 1x OrangeRed, 1x MistyRose, 15x White
-Row 114 [WS (L->R)]: 15x White, 1x LightCoral, 1x Red, 1x IndianRed, 5x White, 1x LightCoral, 33x OrangeRed, 1x IndianRed, 5x White, 1x LightCoral, 1x OrangeRed, 1x LightCoral, 14x White
-Row 115 [RS (R->L)]: 13x White, 1x MistyRose, 2x IndianRed, 6x White, 1x LightPink, 33x OrangeRed, 1x MistyRose, 5x White, 1x MistyRose, 2x OrangeRed, 1x MistyRose, 14x White
-Row 116 [WS (L->R)]: 14x White, 1x MistyRose, 2x OrangeRed, 1x MistyRose, 6x White, 1x LightPink, 31x OrangeRed, 1x LightPink, 7x White, 1x IndianRed, 1x OrangeRed, 1x MistyRose, 13x White
-Row 117 [RS (R->L)]: 13x White, 1x LightPink, 1x OrangeRed, 1x IndianRed, 8x White, 1x LightPink, 1x IndianRed, 28x OrangeRed, 1x LightPink, 7x White, 1x MistyRose, 2x OrangeRed, 1x LightCoral, 14x White
-Row 118 [WS (L->R)]: 13x White, 1x MistyRose, 1x IndianRed, 1x Red, 1x IndianRed, 1x MistyRose, 8x White, 1x LightPink, 1x IndianRed, 25x OrangeRed, 1x LightCoral, 1x MistyRose, 9x White, 1x IndianRed, 1x OrangeRed, 1x LightCoral, 13x White
-Row 119 [RS (R->L)]: 13x White, 1x LightCoral, 1x OrangeRed, 1x IndianRed, 11x White, 1x LightCoral, 24x OrangeRed, 1x MistyRose, 10x White, 1x IndianRed, 1x Red, 1x IndianRed, 1x MistyRose, 13x White
-Row 120 [WS (L->R)]: 13x White, 1x MistyRose, 1x IndianRed, 1x Red, 1x IndianRed, 10x White, 1x MistyRose, 24x OrangeRed, 1x IndianRed, 1x MistyRose, 10x White, 1x LightCoral, 1x OrangeRed, 1x IndianRed, 13x White
-Row 121 [RS (R->L)]: 13x White, 1x IndianRed, 1x OrangeRed, 1x LightPink, 9x White, 1x MistyRose, 1x LightCoral, 25x OrangeRed, 1x IndianRed, 1x LightPink, 9x White, 1x LightCoral, 2x OrangeRed, 1x LightPink, 13x White
-Row 122 [WS (L->R)]: 13x White, 1x LightPink, 2x OrangeRed, 1x IndianRed, 1x MistyRose, 7x White, 1x MistyRose, 1x IndianRed, 27x OrangeRed, 1x IndianRed, 1x LightCoral, 1x MistyRose, 7x White, 1x LightCoral, 1x OrangeRed, 1x IndianRed, 13x White
-Row 123 [RS (R->L)]: 12x White, 1x MistyRose, 1x IndianRed, 2x OrangeRed, 1x LightPink, 3x White, 1x MistyRose, 1x LightPink, 1x LightCoral, 1x IndianRed, 3x OrangeRed, 2x IndianRed, 1x LightCoral, 1x IndianRed, 24x OrangeRed, 1x LightCoral, 1x MistyRose, 5x White, 1x LightPink, 1x OrangeRed, 1x Red, 1x IndianRed, 1x MistyRose, 13x White
-Row 124 [WS (L->R)]: 13x White, 1x MistyRose, 1x IndianRed, 2x OrangeRed, 1x IndianRed, 1x MistyRose, 2x LightPink, 1x LightCoral, 1x IndianRed, 5x OrangeRed, 1x IndianRed, 2x OrangeRed, 1x IndianRed, 2x MistyRose, 1x LightPink, 1x LightCoral, 14x OrangeRed, 1x LightPink, 1x White, 1x MistyRose, 1x LightPink, 1x LightCoral, 1x IndianRed, 4x OrangeRed, 4x IndianRed, 2x OrangeRed, 1x IndianRed, 13x White
-Row 125 [RS (R->L)]: 13x White, 1x IndianRed, 8x OrangeRed, 1x IndianRed, 1x LightPink, 1x MistyRose, 5x White, 1x LightPink, 2x LightCoral, 1x MistyRose, 1x LightCoral, 8x OrangeRed, 1x LightPink, 4x White, 1x MistyRose, 1x LightCoral, 1x IndianRed, 1x LightPink, 1x MistyRose, 1x LightCoral, 1x IndianRed, 10x OrangeRed, 1x IndianRed, 14x White
-Row 126 [WS (L->R)]: 14x White, 1x LightPink, 6x OrangeRed, 1x IndianRed, 1x LightCoral, 1x LightPink, 2x MistyRose, 3x White, 1x MistyRose, 7x White, 1x MistyRose, 6x IndianRed, 1x LightCoral, 13x White, 1x MistyRose, 1x LightPink, 1x IndianRed, 5x OrangeRed, 1x LightCoral, 13x White
-Row 127 [RS (R->L)]: 14x White, 1x MistyRose, 4x LightPink, 39x White, 1x MistyRose, 2x LightPink, 1x LightCoral, 1x IndianRed, 1x LightCoral, 1x MistyRose, 15x White
-Row 128 [WS (L->R)]: 80x White
-Row 129 [RS (R->L)]: 80x White
-Row 130 [WS (L->R)]: 80x White
-Row 131 [RS (R->L)]: 80x White
-Row 132 [WS (L->R)]: 80x White
-Row 133 [RS (R->L)]: 80x White
-Row 134 [WS (L->R)]: 80x White
-Row 135 [RS (R->L)]: 80x White
-Row 136 [WS (L->R)]: 80x White
+Row 001 [RS (R->L) Knit]: CR:K 80
+Row 002 [WS (L->R) Purl]: CR:p 80
+Row 003 [RS (R->L) Knit]: CR:K 80
+Row 004 [WS (L->R) Purl]: CR:p 80
+Row 005 [RS (R->L) Knit]: CR:K 80
+Row 006 [WS (L->R) Purl]: CR:p 80
+Row 007 [RS (R->L) Knit]: CR:K 80
+Row 008 [WS (L->R) Purl]: CR:p 80
+Row 009 [RS (R->L) Knit]: CR:K 80
+Row 010 [WS (L->R) Purl]: CR:p 22, WP:p 1, DR:p 2, FR:p 32, WP:p 1, CR:p 22
+Row 011 [RS (R->L) Knit]: CR:K 20, FR:K 39, WP:K 1, CR:K 20
+Row 012 [WS (L->R) Purl]: CR:p 19, FR:p 42, WP:p 1, CR:p 18
+Row 013 [RS (R->L) Knit]: CR:K 17, WP:K 1, FR:K 9, DR:K 2, CH:K 5, FR:K 16, DR:K 1, FR:K 11, CR:K 18
+Row 014 [WS (L->R) Purl]: CR:p 17, FR:p 9, DR:p 3, CH:p 3, DR:p 1, FR:p 11, DR:p 1, CH:p 8, DR:p 1, FR:p 9, WP:p 1, CR:p 16
+Row 015 [RS (R->L) Knit]: CR:K 15, WP:K 1, FR:K 10, DR:K 1, CH:K 9, DR:K 1, FR:K 9, DR:K 1, CH:K 7, DR:K 1, FR:K 9, CR:K 16
+Row 016 [WS (L->R) Purl]: CR:p 15, WP:p 1, FR:p 9, DR:p 1, CH:p 8, FR:p 9, CH:p 10, DR:p 1, FR:p 11, CR:p 15
+Row 017 [RS (R->L) Knit]: CR:K 14, WP:K 1, FR:K 13, DR:K 2, CH:K 7, DR:K 1, FR:K 8, CH:K 8, DR:K 1, FR:K 10, CR:K 15
+Row 018 [WS (L->R) Purl]: CR:p 14, WP:p 1, FR:p 11, DR:p 1, CH:p 7, FR:p 9, CH:p 7, FR:p 16, CR:p 14
+Row 019 [RS (R->L) Knit]: CR:K 14, FR:K 16, DR:K 1, CH:K 6, FR:K 9, CH:K 6, DR:K 1, FR:K 12, WP:K 1, CR:K 14
+Row 020 [WS (L->R) Purl]: CR:p 14, FR:p 14, CH:p 6, FR:p 9, CH:p 7, FR:p 16, CR:p 14
+Row 021 [RS (R->L) Knit]: CR:K 14, FR:K 16, CH:K 7, FR:K 9, CH:K 5, DR:K 1, FR:K 14, CR:K 14
+Row 022 [WS (L->R) Purl]: CR:p 14, FR:p 14, CH:p 6, FR:p 9, DR:p 1, CH:p 6, DR:p 1, FR:p 15, CR:p 14
+Row 023 [RS (R->L) Knit]: CR:K 13, WP:K 1, FR:K 15, DR:K 1, CH:K 6, DR:K 1, FR:K 9, CH:K 6, FR:K 14, CR:K 14
+Row 024 [WS (L->R) Purl]: CR:p 14, WP:p 1, FR:p 12, DR:p 1, CH:p 6, FR:p 10, CH:p 7, FR:p 15, WP:p 1, CR:p 13
+Row 025 [RS (R->L) Knit]: CR:K 13, WP:K 1, FR:K 15, CH:K 6, DR:K 1, FR:K 10, CH:K 6, DR:K 1, FR:K 12, WP:K 1, CR:K 14
+Row 026 [WS (L->R) Purl]: CR:p 15, FR:p 12, DR:p 1, CH:p 5, DR:p 1, FR:p 5, CR:p 1, FR:p 4, DR:p 1, CH:p 6, DR:p 1, FR:p 14, WP:p 1, CR:p 13
+Row 027 [RS (R->L) Knit]: CR:K 14, FR:K 14, DR:K 1, CH:K 6, CR:K 1, WP:K 1, FR:K 2, WP:K 1, CR:K 1, FR:K 5, DR:K 1, CH:K 5, DR:K 1, FR:K 12, CR:K 15
+Row 028 [WS (L->R) Purl]: CR:p 15, WP:p 1, FR:p 11, DR:p 1, CH:p 5, DR:p 1, FR:p 4, WP:p 1, CR:p 1, WP:p 1, FR:p 1, WP:p 1, CR:p 2, CH:p 7, FR:p 13, WP:p 2, CR:p 13
+Row 029 [RS (R->L) Knit]: CR:K 14, WP:K 1, FR:K 12, DR:K 1, CH:K 7, CR:K 3, WP:K 1, CR:K 4, WP:K 1, FR:K 2, DR:K 1, CH:K 6, FR:K 11, CR:K 16
+Row 030 [WS (L->R) Purl]: CR:p 16, FR:p 11, CH:p 6, DR:p 1, FR:p 1, DR:p 1, CR:p 9, CH:p 8, DR:p 1, FR:p 13, CR:p 13
+Row 031 [RS (R->L) Knit]: CR:K 14, FR:K 12, CH:K 8, DR:K 1, CR:K 10, WP:K 1, CH:K 7, DR:K 1, FR:K 10, CR:K 16
+Row 032 [WS (L->R) Purl]: CR:p 16, FR:p 10, DR:p 1, CH:p 6, CR:p 13, CH:p 1, FR:p 2, CH:p 5, DR:p 1, FR:p 10, DR:p 1, CR:p 14
+Row 033 [RS (R->L) Knit]: CR:K 15, FR:K 10, CH:K 5, DR:K 1, FR:K 3, WP:K 1, CR:K 11, CH:K 8, FR:K 10, CR:K 16
+Row 034 [WS (L->R) Purl]: CR:p 16, FR:p 10, CH:p 8, CR:p 11, WP:p 1, FR:p 4, DR:p 1, CH:p 4, DR:p 1, FR:p 8, WP:p 1, CR:p 15
+Row 035 [RS (R->L) Knit]: CR:K 14, WP:K 1, FR:K 9, DR:K 1, CH:K 1, DR:K 3, FR:K 5, CR:K 13, CH:K 7, FR:K 9, DR:K 1, CR:K 16
+Row 036 [WS (L->R) Purl]: CR:p 16, DR:p 1, FR:p 8, DR:p 1, CH:p 7, CR:p 13, FR:p 8, DR:p 2, FR:p 9, CR:p 15
+Row 037 [RS (R->L) Knit]: CR:K 15, DR:K 1, FR:K 17, WP:K 1, CR:K 12, DR:K 1, CH:K 8, FR:K 8, WP:K 1, CR:K 16
+Row 038 [WS (L->R) Purl]: CR:p 16, WP:p 1, FR:p 7, DR:p 1, CH:p 7, FR:p 1, WP:p 1, CR:p 12, WP:p 1, FR:p 17, WP:p 1, CR:p 15
+Row 039 [RS (R->L) Knit]: CR:K 16, FR:K 17, WP:K 1, CR:K 13, FR:K 1, DR:K 1, CH:K 6, DR:K 1, FR:K 7, CR:K 17
+Row 040 [WS (L->R) Purl]: CR:p 17, DR:p 1, FR:p 6, DR:p 1, CH:p 2, DR:p 2, CH:p 1, DR:p 1, FR:p 1, CR:p 15, FR:p 16, WP:p 1, CR:p 16
+Row 041 [RS (R->L) Knit]: CR:K 16, WP:K 1, FR:K 14, WP:K 1, CR:K 16, FR:K 5, DR:K 2, FR:K 7, CR:K 18
+Row 042 [WS (L->R) Purl]: CR:p 18, FR:p 14, CR:p 17, FR:p 15, WP:p 1, CR:p 15
+Row 043 [RS (R->L) Knit]: CR:K 16, FR:K 14, WP:K 1, CR:K 17, WP:K 1, FR:K 12, WP:K 1, CR:K 18
+Row 044 [WS (L->R) Purl]: CR:p 18, WP:p 1, FR:p 10, WP:p 1, CR:p 20, WP:p 1, FR:p 12, WP:p 1, CR:p 16
+Row 045 [RS (R->L) Knit]: CR:K 17, WP:K 1, FR:K 11, CR:K 22, WP:K 1, FR:K 9, WP:K 1, CR:K 18
+Row 046 [WS (L->R) Purl]: CR:p 18, FR:p 10, CR:p 23, WP:p 1, FR:p 11, CR:p 17
+Row 047 [RS (R->L) Knit]: CR:K 16, WP:K 1, FR:K 11, CR:K 24, FR:K 10, CR:K 18
+Row 048 [WS (L->R) Purl]: CR:p 17, WP:p 1, FR:p 10, CR:p 25, FR:p 1, WP:p 1, FR:p 8, WP:p 1, CR:p 16
+Row 049 [RS (R->L) Knit]: CR:K 16, WP:K 1, FR:K 8, CR:K 27, FR:K 10, WP:K 1, CR:K 17
+Row 050 [WS (L->R) Purl]: CR:p 16, WP:p 1, FR:p 11, CR:p 27, WP:p 1, FR:p 7, CR:p 17
+Row 051 [RS (R->L) Knit]: CR:K 16, WP:K 1, FR:K 8, CR:K 27, FR:K 11, WP:K 1, CR:K 16
+Row 052 [WS (L->R) Purl]: CR:p 16, WP:p 1, FR:p 11, CR:p 26, WP:p 1, FR:p 8, WP:p 1, CR:p 16
+Row 053 [RS (R->L) Knit]: CR:K 16, FR:K 9, WP:K 1, CR:K 26, WP:K 1, FR:K 10, WP:K 1, CR:K 16
+Row 054 [WS (L->R) Purl]: CR:p 16, WP:p 1, FR:p 10, CR:p 27, FR:p 10, CR:p 16
+Row 055 [RS (R->L) Knit]: CR:K 16, FR:K 10, CR:K 27, FR:K 10, CR:K 17
+Row 056 [WS (L->R) Purl]: CR:p 17, FR:p 10, CR:p 28, FR:p 9, CR:p 16
+Row 057 [RS (R->L) Knit]: CR:K 16, FR:K 9, CR:K 27, WP:K 1, FR:K 10, CR:K 17
+Row 058 [WS (L->R) Purl]: CR:p 17, FR:p 10, WP:p 1, CR:p 26, FR:p 9, WP:p 1, CR:p 16
+Row 059 [RS (R->L) Knit]: CR:K 16, WP:K 1, FR:K 9, CR:K 26, FR:K 10, WP:K 1, CR:K 17
+Row 060 [WS (L->R) Purl]: CR:p 18, FR:p 10, CR:p 25, WP:p 1, FR:p 9, CR:p 17
+Row 061 [RS (R->L) Knit]: CR:K 17, FR:K 10, CR:K 24, WP:K 1, FR:K 10, CR:K 18
+Row 062 [WS (L->R) Purl]: CR:p 18, WP:p 1, FR:p 10, CR:p 22, WP:p 1, FR:p 10, CR:p 18
+Row 063 [RS (R->L) Knit]: CR:K 17, WP:K 1, FR:K 11, WP:K 1, CR:K 20, FR:K 11, CR:K 19
+Row 064 [WS (L->R) Purl]: CR:p 19, WP:p 1, FR:p 10, WP:p 1, CR:p 20, FR:p 12, WP:p 1, CR:p 16
+Row 065 [RS (R->L) Knit]: CR:K 18, WP:K 1, FR:K 10, CR:K 19, WP:K 1, FR:K 11, CR:K 20
+Row 066 [WS (L->R) Purl]: CR:p 20, FR:p 12, WP:p 1, CR:p 17, FR:p 11, WP:p 1, CR:p 18
+Row 067 [RS (R->L) Knit]: CR:K 19, WP:K 1, FR:K 10, WP:K 1, CR:K 16, WP:K 1, FR:K 11, WP:K 1, CR:K 20
+Row 068 [WS (L->R) Purl]: CR:p 20, FR:p 11, CR:p 20, FR:p 10, CR:p 19
+Row 069 [RS (R->L) Knit]: CR:K 18, FR:K 9, WP:K 1, CR:K 22, WP:K 1, FR:K 10, CR:K 19
+Row 070 [WS (L->R) Purl]: CR:p 17, WP:p 1, DR:p 1, FR:p 7, WP:p 1, CR:p 13, WP:p 1, CR:p 15, WP:p 5, FR:p 1, WP:p 1, CR:p 17
+Row 071 [RS (R->L) Knit]: CR:K 10, WP:K 1, FR:K 1, CR:K 25, WP:K 1, CH:K 2, WP:K 1, CR:K 16, WP:K 5, DR:K 1, CR:K 3, WP:K 2, CR:K 12
+Row 072 [WS (L->R) Purl]: CR:p 10, WP:p 1, FR:p 3, CR:p 24, FR:p 1, DR:p 1, CH:p 3, FR:p 1, CR:p 24, WP:p 1, FR:p 2, CR:p 9
+Row 073 [RS (R->L) Knit]: CR:K 8, FR:K 3, WP:K 1, CR:K 23, WP:K 1, DR:K 1, CH:K 4, DR:K 1, WP:K 1, CR:K 24, FR:K 3, WP:K 1, CR:K 9
+Row 074 [WS (L->R) Purl]: CR:p 9, FR:p 4, CR:p 24, WP:p 1, DR:p 6, WP:p 1, CR:p 24, FR:p 3, WP:p 1, CR:p 7
+Row 075 [RS (R->L) Knit]: CR:K 7, WP:K 1, FR:K 4, WP:K 1, CR:K 22, WP:K 1, FR:K 6, CR:K 25, WP:K 1, FR:K 3, CR:K 9
+Row 076 [WS (L->R) Purl]: CR:p 10, FR:p 4, CR:p 24, FR:p 6, WP:p 1, CR:p 22, FR:p 4, WP:p 1, CR:p 8
+Row 077 [RS (R->L) Knit]: CR:K 11, FR:K 4, WP:K 1, CR:K 19, WP:K 1, FR:K 6, WP:K 1, CR:K 23, FR:K 3, CR:K 11
+Row 078 [WS (L->R) Purl]: CR:p 13, WP:p 1, FR:p 1, WP:p 1, CR:p 21, FR:p 7, WP:p 1, CR:p 18, WP:p 1, FR:p 3, WP:p 1, CR:p 12
+Row 079 [RS (R->L) Knit]: CR:K 13, WP:K 1, FR:K 4, CR:K 17, FR:K 8, CR:K 19, WP:K 1, FR:K 2, CR:K 15
+Row 080 [WS (L->R) Purl]: CR:p 16, WP:p 1, FR:p 2, CR:p 17, WP:p 1, FR:p 8, WP:p 1, CR:p 6, CH:p 1, CR:p 8, FR:p 5, WP:p 1, CR:p 13
+Row 081 [RS (R->L) Knit]: CR:K 15, FR:K 5, WP:K 1, CR:K 5, CH:K 3, CR:K 4, WP:K 1, FR:K 10, WP:K 1, CR:K 4, CH:K 3, CR:K 7, WP:K 1, FR:K 3, CR:K 17
+Row 082 [WS (L->R) Purl]: CR:p 17, WP:p 1, FR:p 3, WP:p 1, CR:p 6, DR:p 1, CH:p 1, CR:p 4, WP:p 1, FR:p 12, CR:p 5, CH:p 2, CR:p 4, WP:p 1, FR:p 4, WP:p 1, CR:p 16
+Row 083 [RS (R->L) Knit]: CR:K 17, FR:K 6, WP:K 1, CR:K 7, WP:K 1, FR:K 15, WP:K 1, CR:K 8, WP:K 1, FR:K 5, WP:K 1, CR:K 17
+Row 084 [WS (L->R) Purl]: CR:p 17, WP:p 1, FR:p 8, WP:p 3, FR:p 34, WP:p 1, CR:p 16
+Row 085 [RS (R->L) Knit]: CR:K 16, FR:K 47, CR:K 17
+Row 086 [WS (L->R) Purl]: CR:p 16, WP:p 1, FR:p 3, CR:p 1, WP:p 1, FR:p 38, CR:p 1, WP:p 1, FR:p 2, WP:p 1, CR:p 15
+Row 087 [RS (R->L) Knit]: CR:K 15, FR:K 3, CR:K 3, FR:K 37, CR:K 2, WP:K 1, FR:K 3, CR:K 16
+Row 088 [WS (L->R) Purl]: CR:p 16, FR:p 2, WP:p 1, CR:p 3, WP:p 1, FR:p 35, CR:p 5, FR:p 2, CR:p 15
+Row 089 [RS (R->L) Knit]: CR:K 14, WP:K 1, FR:K 1, WP:K 1, CR:K 5, FR:K 35, CR:K 5, FR:K 2, WP:K 1, CR:K 15
+Row 090 [WS (L->R) Purl]: CR:p 15, FR:p 2, CR:p 7, FR:p 33, CR:p 7, FR:p 2, CR:p 14
+Row 091 [RS (R->L) Knit]: CR:K 13, WP:K 1, FR:K 2, CR:K 8, FR:K 31, CR:K 8, FR:K 2, WP:K 1, CR:K 14
+Row 092 [WS (L->R) Purl]: CR:p 14, FR:p 3, CR:p 9, WP:p 1, FR:p 27, CR:p 10, FR:p 2, WP:p 1, CR:p 13
+Row 093 [RS (R->L) Knit]: CR:K 13, FR:K 3, CR:K 11, WP:K 1, FR:K 24, CR:K 11, FR:K 3, CR:K 14
+Row 094 [WS (L->R) Purl]: CR:p 14, FR:p 3, CR:p 10, WP:p 1, FR:p 25, WP:p 1, CR:p 10, WP:p 1, FR:p 2, CR:p 13
+Row 095 [RS (R->L) Knit]: CR:K 13, FR:K 2, WP:K 1, CR:K 8, WP:K 1, FR:K 29, CR:K 9, FR:K 3, WP:K 1, CR:K 13
+Row 096 [WS (L->R) Purl]: CR:p 14, FR:p 3, WP:p 1, CR:p 5, WP:p 2, FR:p 25, WP:p 1, FR:p 6, WP:p 2, CR:p 4, WP:p 1, FR:p 3, CR:p 13
+Row 097 [RS (R->L) Knit]: CR:K 13, FR:K 11, WP:K 1, CR:K 5, FR:K 14, WP:K 1, CR:K 3, WP:K 1, FR:K 10, WP:K 3, FR:K 4, CR:K 14
+Row 098 [WS (L->R) Purl]: CR:p 14, WP:p 1, FR:p 9, WP:p 2, CR:p 3, WP:p 1, CR:p 7, WP:p 1, FR:p 7, CR:p 2, WP:p 2, CR:p 9, WP:p 1, FR:p 8, CR:p 13
+Row 099 [RS (R->L) Knit]: CR:K 14, WP:K 5, CR:K 40, WP:K 2, FR:K 2, WP:K 2, CR:K 15
+Row 100 [WS (L->R) Purl]: CR:p 80
+Row 101 [RS (R->L) Knit]: CR:K 80
+Row 102 [WS (L->R) Purl]: CR:p 80
+Row 103 [RS (R->L) Knit]: CR:K 80
+Row 104 [WS (L->R) Purl]: CR:p 80
+Row 105 [RS (R->L) Knit]: CR:K 80
+Row 106 [WS (L->R) Purl]: CR:p 80
